@@ -1,0 +1,30 @@
+{
+ "n_requests": 60,
+ "threads": 1,
+ "batch": 1,
+ "mean_tokens": 41.65,
+ "keyword": {
+  "median_ms": 0.035920499954045226,
+  "p90_ms": 0.05018019994622591
+ },
+ "char_ngram": {
+  "median_ms": 0.545295499932763,
+  "p90_ms": 0.6132548000323368
+ },
+ "qwen_forward_all_28_layers": {
+  "median_ms": 457.93818849995205,
+  "p90_ms": 579.8377706000338
+ },
+ "probe_truncated_at_L10": {
+  "median_ms": 176.20016249998116,
+  "p90_ms": 219.35073340014242
+ },
+ "probe_marginal_if_activations_reused": {
+  "median_ms": 0.0008585000159655465,
+  "p90_ms": 0.0009242997748515336
+ },
+ "head_truncated_at_L16": {
+  "median_ms": 306.8219204999423,
+  "p90_ms": 383.37972080007603
+ }
+}
