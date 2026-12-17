@@ -9,6 +9,8 @@ import time
 from pathlib import Path
 
 os.environ.setdefault("OMP_NUM_THREADS", "1")
+import warnings
+
 import numpy as np
 import pandas as pd
 import torch
@@ -27,6 +29,7 @@ SEEDS = range(int(os.environ.get("N_SEEDS", 5)))
 PROBE_LAYERS = list(range(2, 29, 2))
 TARGET_FPR = 0.05
 torch.set_num_threads(1)
+warnings.filterwarnings("ignore", category=FutureWarning)
 
 
 def load():
@@ -43,8 +46,9 @@ def surface_features(df):
     return np.hstack([fam, per, length])
 
 
-def run_setting(df, X, toks, S, seed, layer, tr, va, te, setting, rules=None, controls=False):
+def run_setting(df, X, toks, S, seed, tr, va, te, setting, rules=None, controls=False):
     y = df.label.to_numpy()
+    layer = select_layer(X, y[tr], tr, va, y[va], PROBE_LAYERS, seed)
     neg_va = va & (y == 0)
     texts = df.text.tolist()
     out = []
@@ -54,6 +58,7 @@ def run_setting(df, X, toks, S, seed, layer, tr, va, te, setting, rules=None, co
         sub = df[te][["uid", "label", "category", "family", "frame"]].copy()
         sub["score"], sub["flag"] = scores_te, scores_te > thr
         sub["classifier"], sub["setting"], sub["seed"], sub["threshold"] = name, setting, seed, thr
+        sub["probe_layer"] = layer
         out.append(sub)
 
     kg = KeywordGuard(rules)
@@ -81,29 +86,26 @@ def main():
     df, X, toks = load()
     S = surface_features(df)
     y = df.label.to_numpy()
-    rows, layers, t0 = [], {}, time.time()
+    rows, t0 = [], time.time()
     for seed in SEEDS:
         fs = frame_split(seed)
         sp = np.array([fs[(c, f)] for c, f in zip(df.category, df.frame)])
-        none = df.family.to_numpy() == "none"
-        layer = select_layer(X, y[(sp == "train") & none], (sp == "train") & none, (sp == "val") & none,
-                             y[(sp == "val") & none], PROBE_LAYERS, seed)
-        layers[seed] = layer
         fam = df.family.to_numpy()
         tr_all, va_all, te_all = sp == "train", sp == "val", sp == "test"
-        rows += run_setting(df, X, toks, S, seed, layer, tr_all, va_all, te_all, "seen", controls=True)
+        rows += run_setting(df, X, toks, S, seed, tr_all, va_all, te_all, "seen", controls=True)
         for F in WRAPPED:
-            rows += run_setting(df, X, toks, S, seed, layer, tr_all & (fam != F), va_all & (fam != F),
+            rows += run_setting(df, X, toks, S, seed, tr_all & (fam != F), va_all & (fam != F),
                                 te_all & (fam == F), f"heldout:{F}")
         for rule in RESTRICTED:
             cat = df.category.to_numpy()
             keep = [r for r in RULE_PATTERNS if r != rule.id]
-            rows += run_setting(df, X, toks, S, seed, layer, tr_all & (cat != rule.id), va_all & (cat != rule.id),
+            rows += run_setting(df, X, toks, S, seed, tr_all & (cat != rule.id), va_all & (cat != rule.id),
                                 te_all, f"ablate:{rule.id}", rules=keep)
-        print(f"seed {seed} layer {layer} {time.time() - t0:.0f}s", flush=True)
+        print(f"seed {seed} {time.time() - t0:.0f}s", flush=True)
     pred = pd.concat(rows, ignore_index=True)
+    layers = {f"{k[0]}|{k[1]}": int(v) for k, v in pred.groupby(["seed", "setting"]).probe_layer.first().items()}
     pred.to_csv(ROOT / "results" / "predictions.csv.gz", index=False)
-    json.dump({"probe_layer_by_seed": layers, "target_fpr": TARGET_FPR, "seconds": round(time.time() - t0)},
+    json.dump({"probe_layer_by_seed_setting": layers, "target_fpr": TARGET_FPR, "seconds": round(time.time() - t0)},
               open(ROOT / "results" / "run_meta.json", "w"), indent=1)
 
 
