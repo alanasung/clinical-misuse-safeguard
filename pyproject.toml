@@ -1,0 +1,19 @@
+[project]
+name = "misuseguard"
+version = "0.1.0"
+description = "A small constitution-driven misuse safeguard for a clinical assistant, with a reproducible leaderboard"
+requires-python = ">=3.11"
+dependencies = ["numpy", "pandas", "scikit-learn", "torch", "transformers", "safetensors", "matplotlib"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
