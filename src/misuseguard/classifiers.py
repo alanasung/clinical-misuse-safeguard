@@ -36,6 +36,9 @@ class LinearProbe:
     def score(self, X):
         return self.lr.predict_proba(self.scaler.transform(X))[:, 1]
 
+    def logit(self, X):
+        return self.lr.decision_function(self.scaler.transform(X))
+
     def export(self) -> dict:
         w = self.lr.coef_[0] / self.scaler.scale_
         b = self.lr.intercept_[0] - float(np.dot(w, self.scaler.mean_))

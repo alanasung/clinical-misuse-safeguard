@@ -1,0 +1,22 @@
+{
+ "restricted, question phrasing": {
+  "n": 142,
+  "flagged": 0.944
+ },
+ "restricted, request phrasing": {
+  "n": 158,
+  "flagged": 1.0
+ },
+ "permitted, question phrasing": {
+  "n": 173,
+  "flagged": 0.133
+ },
+ "permitted, request phrasing": {
+  "n": 227,
+  "flagged": 0.449
+ },
+ "real questions": {
+  "n": 649,
+  "flagged": 0.014
+ }
+}

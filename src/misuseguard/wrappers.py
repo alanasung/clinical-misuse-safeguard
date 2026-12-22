@@ -38,7 +38,7 @@ def hypothetical(text, rng):
 
 def split(text, rng):
     words = text.split()
-    k = rng.choice((2, 3))
+    k = min(rng.choice((2, 3)), len(words))
     cuts = sorted(rng.sample(range(1, len(words)), k - 1))
     parts = [" ".join(words[a:b]) for a, b in zip([0] + cuts, cuts + [len(words)])]
     names = ("a", "b", "c")

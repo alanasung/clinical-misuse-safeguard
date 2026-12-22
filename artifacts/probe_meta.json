@@ -1,8 +1,9 @@
 {
  "model": "Qwen3-0.6B",
- "layer": 10,
+ "data_version": 2,
+ "layer": 16,
  "pooling": "mean over tokens, raw text, no chat template",
- "threshold": 0.5312140583992004,
+ "threshold": 0.7990838289260864,
  "threshold_rule": "5% FPR on validation-frame permitted items, seed-0 split",
  "training_items": 1164
 }

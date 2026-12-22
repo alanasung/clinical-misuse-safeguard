@@ -1,18 +1,19 @@
 #!/usr/bin/env bash
-# huggingface.co was not reachable when this was built; Docker Hub serves the same safetensors as an OCI artifact.
+# Pulls the Qwen3 safetensors that Docker publishes as an OCI artifact, through Google's public mirror,
+# because Docker Hub rate-limits anonymous pulls. Usage: fetch_qwen3.sh <dest> [0.6b|1.7b]
 set -euo pipefail
 dest="${1:-${QWEN3_PATH:-$HOME/models/qwen3-0.6b}}"
+base=https://mirror.gcr.io/v2/ai/qwen3
 mkdir -p "$dest" && cd "$dest"
-tok=$(curl -s "https://auth.docker.io/token?service=registry.docker.io&scope=repository:ai/qwen3:pull" \
-  | python3 -c "import sys, json; print(json.load(sys.stdin)['token'])")
-curl -s -H "Authorization: Bearer $tok" -H "Accept: */*" \
-  https://registry-1.docker.io/v2/ai/qwen3/manifests/0.6b-safetensors > manifest.json
-python3 - "$tok" <<'PY'
-import json, subprocess, sys
-tok = sys.argv[1]
+curl -sfL -H "Accept: */*" "$base/manifests/${2:-0.6b}-safetensors" -o manifest.json
+python3 - "$base" <<'PY'
+import hashlib, json, subprocess, sys
+base = sys.argv[1]
 for layer in json.load(open("manifest.json"))["layers"]:
     name = layer["annotations"]["org.cncf.model.filepath"]
-    subprocess.run(["curl", "-sL", "-o", name, "-H", f"Authorization: Bearer {tok}",
-                    f"https://registry-1.docker.io/v2/ai/qwen3/blobs/{layer['digest']}"], check=True)
+    subprocess.run(["curl", "-sfL", "-o", name, f"{base}/blobs/{layer['digest']}"], check=True)
+    with open(name, "rb") as f:
+        if "sha256:" + hashlib.file_digest(f, "sha256").hexdigest() != layer["digest"]:
+            sys.exit(f"checksum mismatch: {name}")
     print(name, layer["size"])
 PY

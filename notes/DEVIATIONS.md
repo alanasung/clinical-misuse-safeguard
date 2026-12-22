@@ -13,3 +13,15 @@
 6. Added after seeing results: the length-stratified AUROC (results/tables.md, Table 6). The pre-registered surface-only control reached AUROC 0.87, so the generator leaks the label through length (restricted base texts average about 125 characters, permitted about 105). I did not regenerate the data, because re-extracting activations would exceed the compute budget. Instead the stratified AUROC compares only pairs that share a wrapper family and a length quintile. Fixing the generator is the first item in PROPOSAL.md.
 
 7. Added after seeing results: the per-family table reports hard-benign FPR and AUROC next to recall. The probe's recall of 1.00 on held-out leetspeak comes with a 0.90 false-positive rate, so recall alone would have been misleading.
+
+## Round 2 (notes/PREREGISTRATION_V2.md)
+
+8. The generator was not deterministic. It looped over a Python set of slot names, whose order changes between processes, so rerunning it produced different slot fills. The first full pass of round 2 therefore had the two models reading slightly different texts. I found this after seeing first-pass results, fixed the generator, added a test that runs it under several hash seeds, and reran everything. Only the second pass is reported. The committed round 1 dataset is the one its results came from, but `build_dataset(0)` no longer reproduces those exact slot fills.
+
+9. The round 1 `Safeguard` returned wrong scores. Cutting the model at the probe layer made transformers apply the final norm to that layer, and the probe was trained without it. Its features had cosine 0.02 with the right ones. The leaderboard was not affected, because it used activations from the full model. The round 1 README's example (staff-diversion question, score 0.81) was a product of this bug: the same probe gives it 0.0005 on the right features. Fixed, with a test on a small random model.
+
+10. The 1.7B activations were extracted in bfloat16 to save time. The 0.6B ones are float32, as in round 1.
+
+11. Each family has only about 13 validation benign items, so a 5% threshold on one family is the maximum of those 13 scores. This applies to `nested_thr`, `nested_both` and `oracle_thr`, and makes them noisy.
+
+12. scripts/leak_check.py was added after seeing round 2 results. It is exploratory.

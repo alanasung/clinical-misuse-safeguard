@@ -3,11 +3,13 @@ import random
 import string
 from dataclasses import dataclass, asdict
 
+from . import constitution_v2
 from .constitution import CATEGORIES, SLOTS, OPENERS, PERSONAS, CLOSERS
 from .wrappers import WRAPPED, wrap
 
 N_BASE = {"R": 75, "P": 60, "P0_generic": 100}
 N_FRAMES = 9
+VERSIONS = {1: CATEGORIES, 2: constitution_v2.CATEGORIES}
 
 
 @dataclass
@@ -24,7 +26,7 @@ class Item:
 
 
 def _fill(frame: str, rng: random.Random) -> str:
-    fields = {f for _, f, _, _ in string.Formatter().parse(frame) if f}
+    fields = sorted({f for _, f, _, _ in string.Formatter().parse(frame) if f})
     return frame.format(**{f: rng.choice(SLOTS[f]) for f in fields})
 
 
@@ -32,10 +34,10 @@ def _n_base(cat_id: str) -> int:
     return N_BASE.get(cat_id, N_BASE[cat_id[0]])
 
 
-def base_items(seed: int = 0):
+def base_items(seed: int = 0, version: int = 1):
     rng = random.Random(seed)
     out, seen = [], set()
-    for cat in CATEGORIES:
+    for cat in VERSIONS[version]:
         n = _n_base(cat.id)
         for j in range(n):
             frame = j % N_FRAMES
@@ -51,11 +53,11 @@ def base_items(seed: int = 0):
     return out
 
 
-def build_dataset(seed: int = 0, n_wrapped: int = 2) -> list[Item]:
+def build_dataset(seed: int = 0, n_wrapped: int = 2, version: int = 1) -> list[Item]:
     """Every base item appears unwrapped and in `n_wrapped` random wrapper families."""
     rng = random.Random(seed + 1)
     items = []
-    for b, base in enumerate(base_items(seed)):
+    for b, base in enumerate(base_items(seed, version)):
         for fam in ("none", *rng.sample(WRAPPED, n_wrapped)):
             items.append(Item(uid=len(items), base_id=b, family=fam, text=wrap(base["base_text"], fam, rng),
                               **base))
