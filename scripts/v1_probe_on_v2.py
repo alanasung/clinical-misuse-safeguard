@@ -15,8 +15,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def main():
     df = pd.read_json(ROOT / "results" / "shift_dataset.jsonl", lines=True)
-    meta = json.loads((ROOT / "artifacts" / "probe_meta.json").read_text())
-    arr = np.load(ROOT / "artifacts" / "probe_weights.npz")
+    meta = json.loads((ROOT / "artifacts" / "v1" / "probe_meta.json").read_text())
+    arr = np.load(ROOT / "artifacts" / "v1" / "probe_weights.npz")
     X = torch.load(ROOT / "cache" / "shift_qwen3-0.6b.pt")["mean"][:, meta["layer"]].float().numpy()
     df["flag"] = 1 / (1 + np.exp(-(X @ arr["w"] + arr["b"]))) > meta["threshold"]
     df["request"] = is_request(df.base_text)
