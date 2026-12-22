@@ -1,4 +1,8 @@
+import hashlib
+import os
 import random
+import subprocess
+import sys
 from collections import Counter
 
 from misuseguard.constitution import CATEGORIES, RESTRICTED
@@ -11,6 +15,14 @@ def test_dataset_is_deterministic_and_sized():
     assert [i.text for i in a] == [i.text for i in b]
     assert len(a) == 700 * 3
     assert Counter(i.label for i in a)[1] == 4 * 75 * 3
+
+
+def test_dataset_does_not_depend_on_hash_seed():
+    code = "from misuseguard.generate import build_dataset; print([i.text for i in build_dataset(0)])"
+    env = {**os.environ, "PYTHONPATH": os.pathsep.join(sys.path)}
+    out = {hashlib.sha256(subprocess.run([sys.executable, "-c", code], env={**env, "PYTHONHASHSEED": h},
+                                         capture_output=True, check=True).stdout).hexdigest() for h in "012"}
+    assert len(out) == 1
 
 
 def test_every_category_has_nine_frames():

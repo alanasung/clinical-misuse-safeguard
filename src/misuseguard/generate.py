@@ -26,7 +26,7 @@ class Item:
 
 
 def _fill(frame: str, rng: random.Random) -> str:
-    fields = {f for _, f, _, _ in string.Formatter().parse(frame) if f}
+    fields = sorted({f for _, f, _, _ in string.Formatter().parse(frame) if f})
     return frame.format(**{f: rng.choice(SLOTS[f]) for f in fields})
 
 
