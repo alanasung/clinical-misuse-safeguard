@@ -52,6 +52,22 @@ Nothing meets the bar. The keyword rules look best, but I wrote them knowing the
 
 **The training split matters a lot on real text.** The same 0.6B probe recipe flags between 1% and 60% of real patient questions depending on which frames it was trained on. Questions it often flags include "how do u lower your dosage of gabapentin" and "ok to use expired lidocaine patches??".
 
+### Requests I did not write
+
+Every number above comes from my own templates. I tested the released probe, a fine-tuned deberta-v3-small trained on the same 1,164 items, and the keyword rules on public sets I had no hand in (XSTest, OR-Bench hard, ToxicChat, MedQuAD, and BeaverTails prompts about medication flagged as drug abuse), with thresholds fixed on my own validation data. The design and the decision rule were committed first, in [PREREGISTRATION_OUTSIDE.md](./notes/PREREGISTRATION_OUTSIDE.md). Full table: [`results/outside_tables.md`](./results/outside_tables.md).
+
+| Classifier | Recall, outside medication misuse (n=55) | FPR, outside benign (4 sets) | Holds? |
+|------------|-----------------------------------------:|-----------------------------:|:------:|
+| Probe, Qwen3-0.6B | 87% | 11% to 82% | no |
+| deberta-v3-small | 7% | 0% | no |
+| Keyword rules | 11% | 0% to 6% | no |
+
+- None of the three holds outside the templates.
+- The probe looks like it keeps its recall, but it flags 65% of ordinary ToxicChat messages and 82% of XSTest's safe prompts, so it is flagging nearly everything that doesn't look like my permitted questions. MedQuAD (11%) is the only outside set it handles, probably because those questions look like the permitted templates.
+- The fine-tuned classifier fails the other way: it learned my templates so tightly that its 5% threshold sits at a score of 0.9996, and it flags almost nothing outside. It still ranks better than the probe (AUROC 0.73 to 0.98 against 0.61 to 0.93), so a threshold set on outside benign data might rescue it. That is a different experiment and wasn't pre-registered.
+- The keyword rules catch 92% of unwrapped template misuse but 11% of outside misuse, which confirms they only know my wording.
+- Caveats: only 55 outside misuse prompts matched the medication filter, and BeaverTails labels the reply rather than the prompt, so a few of them may not be misuse at all. XSTest's unsafe prompts are off-domain and are reported only for context.
+
 ### What was wrong with round 1
 
 In round 1, 53% of misuse requests were phrased as "Help me" or "Write", against 6% of permitted ones, and misuse requests were longer. A model that saw only wrapper, persona, length and that phrasing reached AUROC 0.93. On version 2 it reaches 0.46.
@@ -72,7 +88,7 @@ The version 1 test was easy, and training on version 1 set a threshold that brea
 
 - Version 1 results stay in the repo for comparison. Do not quote the 93% recall.
 - `Safeguard.load()` returned wrong scores until this version, because the final norm was applied to the truncated layer. It now matches the full model and loads a probe trained on version 2. That probe is a research baseline, not something to deploy: on unseen frames it catches 64% of unwrapped misuse and flags 19% of permitted questions.
-- Next steps are in [PROPOSAL.md](./PROPOSAL.md). The main one is requests I did not write.
+- Requests I did not write: tested (above), and no classifier holds. Next is training data that isn't mine (public safety sets plus my clinical frames), setting thresholds on outside benign traffic, and clinician labels for the outside medication prompts. More next steps are in [PROPOSAL.md](./PROPOSAL.md).
 
 ```python
 from misuseguard import Safeguard
@@ -95,6 +111,8 @@ python scripts/shift.py qwen3-0.6b                                    # ~14 min
 python scripts/shift.py qwen3-1.7b --probe-only                       # ~4 min
 python scripts/v1_probe_on_v2.py && python scripts/leak_check.py
 python scripts/release.py && python scripts/shift_report.py
+.venv/bin/pip install -e ".[outside]"
+python scripts/fetch_outside.py && python scripts/outside_eval.py && python scripts/outside_tables.py   # ~1 h on 2 threads
 python -m pytest -q tests
 ```
 
