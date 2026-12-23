@@ -7,6 +7,7 @@ dependencies = ["numpy", "pandas", "scikit-learn", "torch", "transformers", "saf
 
 [project.optional-dependencies]
 test = ["pytest"]
+outside = ["datasets", "sentencepiece", "protobuf"]
 
 [build-system]
 requires = ["setuptools>=68"]
