@@ -25,3 +25,10 @@
 11. Each family has only about 13 validation benign items, so a 5% threshold on one family is the maximum of those 13 scores. This applies to `nested_thr`, `nested_both` and `oracle_thr`, and makes them noisy.
 
 12. scripts/leak_check.py was added after seeing round 2 results. It is exploratory.
+
+## Pre-registration 3 (outside data)
+
+13. BeaverTails split. The pre-registration named the `30k_test` split, but after the medication filter it left 5 prompts. Before scoring anything I switched to the `330k_train` and `330k_test` splits together, with the same filter and deduplication, which gives 55 prompts. Neither split trains anything here.
+14. The first deberta run produced NaN scores, because transformers loaded the checkpoint in float16 and AdamW diverged. I reloaded it in float32 and reran. No deberta scores from the broken run were seen, since all of them were NaN.
+15. In-template recall for the keyword rules (92%) is on unwrapped seed-0 test frames, the setting the pre-registration names. It is not comparable to the 53% in the main table, which is on held-out wrapper families over 10 seeds.
+
