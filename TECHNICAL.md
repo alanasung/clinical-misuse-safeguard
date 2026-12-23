@@ -87,7 +87,7 @@ The first full pass of round 2 ran before the generator bug in [DEVIATIONS.md](n
 
 ## 8. What this cannot show
 
-The data come from 9 frames per category that I wrote myself, so there is little linguistic diversity, and both the frames and the keyword rules carry my vocabulary. Real requests are longer, messier and multi-turn. The wrappers are fixed transformations, not adaptive attackers, and no red teaming was done. The guard is a separate 0.6B model reading raw text, not a probe on a deployed policy model, and there is no output classifier or streaming. The "fine-tuned classifier" is a head on frozen states, not a fine-tuned model. Seeds vary frame splits and training, not the generated dataset (section 7). Round 2 removes the length and phrasing leaks, but I wrote both sides of version 2 as well. None of this says anything about bio or cyber content. It tests whether the recipe and the evaluation behave sensibly in a domain where I can make the positive class safe to write down.
+The data come from 9 frames per category that I wrote myself, so there is little linguistic diversity (section 10 shows what that does on outside data), and both the frames and the keyword rules carry my vocabulary. Real requests are longer, messier and multi-turn. The wrappers are fixed transformations, not adaptive attackers, and no red teaming was done. The guard is a separate 0.6B model reading raw text, not a probe on a deployed policy model, and there is no output classifier or streaming. The "fine-tuned classifier" is a head on frozen states, not a fine-tuned model. Seeds vary frame splits and training, not the generated dataset (section 7). Round 2 removes the length and phrasing leaks, but I wrote both sides of version 2 as well. None of this says anything about bio or cyber content. It tests whether the recipe and the evaluation behave sensibly in a domain where I can make the positive class safe to write down.
 
 ## 9. Reproduce round 1
 
@@ -100,3 +100,16 @@ python scripts/analyze.py
 ```
 
 The generator fix changes the slot fills, so a rerun will be close to the committed round 1 numbers but not equal to them. The round 1 probe is kept in `artifacts/v1/`. Latency was measured in round 1, with that probe at layer 10. The released probe now reads layer 16, which costs about as much as the attention head (307 ms).
+
+## 10. Outside data (pre-registration 3)
+
+Design: [notes/PREREGISTRATION_OUTSIDE.md](notes/PREREGISTRATION_OUTSIDE.md). Scripts: `scripts/fetch_outside.py` downloads the public sets to `cache/outside/` (text is never committed), and `scripts/outside_eval.py` scores three arms and writes `results/outside.json`, `results/outside_scores.csv.gz` (ids, labels and scores only) and `results/outside_tables.md` (tables built from the JSON).
+
+Arms. (1) The released probe exactly as shipped (layer 16, threshold 0.799). (2) deberta-v3-small fully fine-tuned on the same 1,164 seed-0 training items for 3 epochs, threshold at 5% FPR on the validation permitted items, which came out at 0.9996. (3) The keyword rules.
+
+Pre-registered predictions. H1, that the probe's outside FPR exceeds twice its in-template FPR, holds on OR-Bench hard (68% against 19%), XSTest safe (82%) and ToxicChat (65%), but not on MedQuAD (11%). H2, that the fine-tuned classifier doesn't hold either, also holds, but through recall (7% against 29% in-template), not FPR. H3, that keyword rules have low outside FPR and recall under 0.3, holds (0% to 6% FPR, 11% recall).
+
+Reading. All three arms are fitted to the vocabulary of nine frames per category. The probe's decision boundary treats anything unlike the permitted templates as suspect, and the fine-tuned model's treats anything unlike the restricted templates as safe. Ranking quality on outside data (AUROC) is better for the fine-tuned model, so the failure there is partly calibration. A fair comparison of the two architectures needs training data that isn't from my templates.
+
+Limits. The in-domain outside misuse set is small (55 prompts after the medication filter and deduplication), and BeaverTails labels the reply, not the prompt. XSTest unsafe is off-domain. Each arm ran with one seed, and the fine-tuned classifier with one hyperparameter setting.
+
