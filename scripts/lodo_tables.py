@@ -90,7 +90,8 @@ def main():
         v = d["verdict"][arm]
         L.append(f"- {an}: LODO folds passed {sum(v['lodo'].values())} of 5, in-distribution {sum(v['in_dist'].values())} "
                  f"of 5. Generalizes to held-out data: {'yes' if v['generalizes'] else 'no'}.")
-    L += ["", f"Scores are log-odds for the trained arms. Run time {d['minutes']} minutes on 2 CPU threads.", ""]
+    L += ["", f"Scores are log-odds for the trained arms. The final pass took {d['minutes']} minutes on 2 CPU threads; "
+          "the Qwen3 features and the template-only deberta came from an earlier pass (notes/DEVIATIONS.md, 17).", ""]
     (ROOT / "results" / "lodo_tables.md").write_text("\n".join(L))
 
 
