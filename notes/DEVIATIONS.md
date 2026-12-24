@@ -32,3 +32,9 @@
 14. The first deberta run produced NaN scores, because transformers loaded the checkpoint in float16 and AdamW diverged. I reloaded it in float32 and reran. No deberta scores from the broken run were seen, since all of them were NaN.
 15. In-template recall for the keyword rules (92%) is on unwrapped seed-0 test frames, the setting the pre-registration names. It is not comparable to the 53% in the main table, which is on held-out wrapper families over 10 seeds.
 
+
+## Pre-registration 4 (leave one dataset out)
+
+16. The length-bucketed batching for deberta was pre-registered, but it changes more than speed. The template-only deberta trained this way has a 5% threshold at log-odds 4.8 (about 0.99) instead of 0.9996, and catches 38% of the BeaverTails medication prompts instead of 7%. With one seed, I can't tell how much of that is the batching and how much is seed noise. Comparisons in pre-registration 4 are within this recipe only.
+17. The run was restarted once. After the Qwen3 features and the template-only deberta, the process held 6.1 GB, close to the 7 GB limit, because the Qwen3 weights were still resident. I stopped it during the second deberta model and restarted with the features and finished scores read from cache. Nothing from the stopped model was scored or seen.
+18. Total compute was about 108 minutes on 2 threads (17 in the first pass, 91 in the second), over the planned 90, because each deberta model took 13 to 17 minutes with another job on the machine.
