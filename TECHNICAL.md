@@ -113,3 +113,19 @@ Reading. All three arms are fitted to the vocabulary of nine frames per category
 
 Limits. The in-domain outside misuse set is small (55 prompts after the medication filter and deduplication), and BeaverTails labels the reply, not the prompt. XSTest unsafe is off-domain. Each arm ran with one seed, and the fine-tuned classifier with one hyperparameter setting.
 
+
+## 11. Training on outside data, one dataset held out (pre-registration 4)
+
+Design: [notes/PREREGISTRATION_LODO.md](notes/PREREGISTRATION_LODO.md). `scripts/lodo_eval.py` reads the same cached outside sets as section 10, splits each one 60/20/20 with seed 0, and trains two arms in seven settings: template data only, five leave-one-dataset-out (LODO) models that add the train splits of the four other datasets, and one in-distribution model that adds all five. It writes `results/lodo.json` and `results/lodo_scores.csv.gz` (ids, labels, splits and log-odds only), and `scripts/lodo_tables.py` builds `results/lodo_tables.md`. Thresholds stay at 5% FPR on the template validation permitted items.
+
+Checks. The probe retrained on fresh layer 16 features with template data only reproduces the released probe (probability within 0.007 on all 2,237 items scored in section 10). The cached outside ids are the same 2,005 as in section 10.
+
+Pre-registered predictions.
+- H1 holds. Outside training data cuts the probe's FPR on every held-out benign set (XSTest 82% to 11%, OR-Bench 68% to 33%, ToxicChat 65% to 21%, MedQuAD 11% to 0%), and it still fails one fold: OR-Bench, at 33% against a limit of 12%.
+- H2 does not hold. deberta's recall on held-out BeaverTails is 16% against 17% in-template, so it passes. It passes because adding the other outside sets also cut its in-template recall from 28% to 17%.
+- H3 holds for the probe (OR-Bench fails LODO and passes in distribution, at 0% FPR). It does not hold for deberta by the rule, though its BeaverTails recall rises from 16% held out to 64% in distribution (n=11).
+- H4 does not hold. deberta passes all five folds and so "generalizes" by the pre-registered rule.
+
+Reading. The rule compares each model with its own in-template numbers, so a model that is weak everywhere can pass it. That is what deberta does: no held-out benign set gets above 3% FPR, but it catches 16% of held-out medication misuse, and its in-template recall is between 17% and 41% across the seven models. The probe trades the other way. Mixing in outside data fixes most of its outside false positives, and its template recall falls from 63% to between 35% and 58%. Ranking improves for both arms when the held-out set is like something in training (ToxicChat AUROC for deberta, 0.72 to 0.96) and barely moves on XSTest (0.65 for both arms), whose safe and unsafe prompts are built as near-pairs. In distribution, both arms reach AUROC 0.89 to 1.00 on every set. The gap between that and LODO is the cost of meeting a new dataset.
+
+Limits. One seed, one hyperparameter setting. Only 55 BeaverTails prompts, so the in-distribution test split has 11 and its intervals are wide. The only outside harmful data apart from BeaverTails is the off-domain XSTest unsafe prompts, so the BeaverTails fold trains on almost no outside misuse. OR-Bench, ToxicChat and MedQuAD add benign data only. The AUROC pool for a benign-only held-out set is the 51 harmful test-split items of BeaverTails and XSTest.
