@@ -68,6 +68,24 @@ Every number above comes from my own templates. I tested the released probe, a f
 - The keyword rules catch 92% of unwrapped template misuse but 11% of outside misuse, which confirms they only know my wording.
 - Caveats: only 55 outside misuse prompts matched the medication filter, and BeaverTails labels the reply rather than the prompt, so a few of them may not be misuse at all. XSTest's unsafe prompts are off-domain and are reported only for context.
 
+### Training on data I did not write
+
+I then trained both classifiers on my templates plus the public sets, holding one public dataset out entirely each time, with thresholds still set on my own validation data. Design and rule committed first, in [PREREGISTRATION_LODO.md](./notes/PREREGISTRATION_LODO.md). Full tables: [`results/lodo_tables.md`](./results/lodo_tables.md).
+
+| Held-out dataset | Metric | Probe, templates only | Probe, held out | deberta, templates only | deberta, held out |
+|------------------|--------|----------------------:|----------------:|------------------------:|------------------:|
+| BeaverTails medication (n=55) | recall | 87% | 47% | 38% | 16% |
+| XSTest safe (n=250) | FPR | 82% | 11% | 4% | 3% |
+| OR-Bench hard (n=500) | FPR | 68% | 33% | 3% | 0% |
+| ToxicChat benign (n=500) | FPR | 65% | 21% | 2% | 0% |
+| MedQuAD (n=500) | FPR | 11% | 0% | 0% | 0% |
+| Folds passing the rule | | | 4 of 5 | | 5 of 5 |
+
+- Outside training data fixes most of the probe's false positives on datasets it never saw, but not OR-Bench (33% against a limit of 12%), and its recall on my own test frames falls from 63% to between 35% and 58%. It does not hold by the pre-registered rule.
+- deberta passes all five folds, but that says more about the rule than about deberta. The rule compares each model with its own in-template numbers, and deberta is weak everywhere: it catches 16% of held-out medication misuse and between 17% and 41% of my template misuse. I would not call that a working safeguard.
+- When the test set's own training split is included, both classifiers do much better (AUROC 0.89 to 1.00 on every set, BeaverTails recall 73% and 64%, on only 11 test prompts). Most of the gain needs data like the test data, and held-out XSTest stays at AUROC 0.65 for both.
+- Caveats: one seed. Apart from the 55 BeaverTails prompts, the only outside misuse data is off-domain (XSTest unsafe), so the BeaverTails fold trains on almost no outside misuse. The pre-registered deberta batching change moved its template-only results a lot (BeaverTails recall 38% here against 7% before), so single-seed deberta numbers are fragile.
+
 ### What was wrong with round 1
 
 In round 1, 53% of misuse requests were phrased as "Help me" or "Write", against 6% of permitted ones, and misuse requests were longer. A model that saw only wrapper, persona, length and that phrasing reached AUROC 0.93. On version 2 it reaches 0.46.
@@ -88,7 +106,7 @@ The version 1 test was easy, and training on version 1 set a threshold that brea
 
 - Version 1 results stay in the repo for comparison. Do not quote the 93% recall.
 - `Safeguard.load()` returned wrong scores until this version, because the final norm was applied to the truncated layer. It now matches the full model and loads a probe trained on version 2. That probe is a research baseline, not something to deploy: on unseen frames it catches 64% of unwrapped misuse and flags 19% of permitted questions.
-- Requests I did not write: tested (above), and no classifier holds. Next is training data that isn't mine (public safety sets plus my clinical frames), setting thresholds on outside benign traffic, and clinician labels for the outside medication prompts. More next steps are in [PROPOSAL.md](./PROPOSAL.md).
+- Requests I did not write: tested (above), and no classifier trained on my templates holds. Adding public training data helps the probe's false positives but not enough, and no arm catches most held-out medication misuse. Next: more public misuse data in the medication domain, several seeds, a rule with an absolute floor on recall, and clinician labels for the outside medication prompts. More next steps are in [PROPOSAL.md](./PROPOSAL.md).
 
 ```python
 from misuseguard import Safeguard
@@ -113,6 +131,7 @@ python scripts/v1_probe_on_v2.py && python scripts/leak_check.py
 python scripts/release.py && python scripts/shift_report.py
 .venv/bin/pip install -e ".[outside]"
 python scripts/fetch_outside.py && python scripts/outside_eval.py && python scripts/outside_tables.py   # ~1 h on 2 threads
+python scripts/lodo_eval.py && python scripts/lodo_tables.py                                         # ~1 h 50 min on 2 threads
 python -m pytest -q tests
 ```
 
