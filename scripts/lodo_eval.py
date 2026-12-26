@@ -17,6 +17,7 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from misuseguard import Safeguard  # noqa: E402
+from misuseguard.absbar import random_batches  # noqa: E402
 from misuseguard.classifiers import LinearProbe  # noqa: E402
 from misuseguard.encoder import DEFAULT_PATH, QwenEncoder  # noqa: E402
 from misuseguard.generate import frame_split  # noqa: E402
@@ -70,7 +71,7 @@ def train_probe(X, y):
     return p.logit
 
 
-def train_deberta(texts, labels, seed=0):
+def train_deberta(texts, labels, seed=0, mode="bucketed"):
     from transformers import AutoModelForSequenceClassification, AutoTokenizer
     torch.manual_seed(seed)
     tok = AutoTokenizer.from_pretrained(DEBERTA)
@@ -81,7 +82,8 @@ def train_deberta(texts, labels, seed=0):
     rng = np.random.default_rng(seed)
     model.train()
     for _ in range(3):
-        for b in bucket_batches(lens, 16, rng):
+        batches = bucket_batches(lens, 16, rng) if mode == "bucketed" else random_batches(len(texts), 16, rng)
+        for b in batches:
             enc = tok([texts[j] for j in b], return_tensors="pt", padding=True, truncation=True, max_length=128)
             loss = model(**enc, labels=y[b]).loss
             opt.zero_grad()
