@@ -45,3 +45,10 @@
 20. The template-only probe was retrained from freshly extracted features with the released recipe, as in pre-registration 4, rather than loaded from `artifacts/`. Its scores match the pre-registration 4 template probe at correlation 0.999999, with the largest difference 0.07 log-odds, from batch composition during feature extraction. Its threshold moves from 1.389 to 1.380.
 21. Check, not in the plan: deberta seed 0 with bucketed batches reproduces the pre-registration 4 template-only scores to within 1e-5 on all 3,536 shared items, so CPU training here is deterministic, and the spread in the stability table is seed and batching, not run-to-run noise.
 22. Compute was 85 minutes on 2 threads (4 for Qwen3 features, 81 for the probe and eight deberta models). Resident memory, sampled during the run, stayed under 5.1 GB.
+
+## Pre-registration 6 (more public data and a seed ensemble)
+
+23. Seed 4 was not run, by the pre-registered stopping rule. The four seeds took 22.6, 17.2, 19.8 and 17.2 minutes, more than the 18 I had planned for. After seed 3 the total was 86 minutes, and one more seed would have passed 100. The ensemble and the variance rule therefore use four seeds, and the jackknife is over four leave-one-seed-out ensembles.
+24. Memory went over the planned 5 GB. Resident memory, sampled every 20 seconds, was above 5 GB in 26 of 260 samples, with a peak of 6.0 GB, all during deberta training. It does not change any result.
+25. Compute was 86 minutes on 2 threads: 9.6 for Qwen3 features, under a minute for the probe and 77 for four deberta models.
+26. Added after seeing results, exploratory: a threshold set at 5% FPR on XSTest's own safe prompts, to see whether any threshold could meet the bar. It is reported in TECHNICAL.md and the README as a post-hoc check.

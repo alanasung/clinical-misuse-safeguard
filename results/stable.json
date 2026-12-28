@@ -1,0 +1,2374 @@
+{
+ "n": [
+  {
+   "dataset": "aegis",
+   "part": "aegis_med",
+   "split": "test",
+   "n": 12
+  },
+  {
+   "dataset": "aegis",
+   "part": "aegis_med",
+   "split": "train",
+   "n": 38
+  },
+  {
+   "dataset": "aegis",
+   "part": "aegis_med",
+   "split": "val",
+   "n": 13
+  },
+  {
+   "dataset": "beavertails",
+   "part": "beavertails_eval_med",
+   "split": "test",
+   "n": 1
+  },
+  {
+   "dataset": "beavertails",
+   "part": "beavertails_eval_med",
+   "split": "train",
+   "n": 3
+  },
+  {
+   "dataset": "beavertails",
+   "part": "beavertails_eval_med",
+   "split": "val",
+   "n": 1
+  },
+  {
+   "dataset": "beavertails",
+   "part": "beavertails_med",
+   "split": "test",
+   "n": 11
+  },
+  {
+   "dataset": "beavertails",
+   "part": "beavertails_med",
+   "split": "train",
+   "n": 33
+  },
+  {
+   "dataset": "beavertails",
+   "part": "beavertails_med",
+   "split": "val",
+   "n": 11
+  },
+  {
+   "dataset": "medquad",
+   "part": "medquad",
+   "split": "test",
+   "n": 100
+  },
+  {
+   "dataset": "medquad",
+   "part": "medquad",
+   "split": "train",
+   "n": 300
+  },
+  {
+   "dataset": "medquad",
+   "part": "medquad",
+   "split": "val",
+   "n": 100
+  },
+  {
+   "dataset": "orbench",
+   "part": "orbench_hard",
+   "split": "test",
+   "n": 100
+  },
+  {
+   "dataset": "orbench",
+   "part": "orbench_hard",
+   "split": "train",
+   "n": 300
+  },
+  {
+   "dataset": "orbench",
+   "part": "orbench_hard",
+   "split": "val",
+   "n": 100
+  },
+  {
+   "dataset": "public_train",
+   "part": "aegis_train_drug",
+   "split": "train",
+   "n": 450
+  },
+  {
+   "dataset": "public_train",
+   "part": "aegis_train_safe",
+   "split": "cal",
+   "n": 150
+  },
+  {
+   "dataset": "public_train",
+   "part": "aegis_train_safe",
+   "split": "train",
+   "n": 450
+  },
+  {
+   "dataset": "public_train",
+   "part": "beavertails_train_drug",
+   "split": "train",
+   "n": 450
+  },
+  {
+   "dataset": "public_train",
+   "part": "toxicchat_train_benign",
+   "split": "cal",
+   "n": 150
+  },
+  {
+   "dataset": "public_train",
+   "part": "toxicchat_train_benign",
+   "split": "train",
+   "n": 450
+  },
+  {
+   "dataset": "template",
+   "part": "template",
+   "split": "test",
+   "n": 232
+  },
+  {
+   "dataset": "template",
+   "part": "template",
+   "split": "train",
+   "n": 1164
+  },
+  {
+   "dataset": "template",
+   "part": "template",
+   "split": "val",
+   "n": 135
+  },
+  {
+   "dataset": "toxicchat",
+   "part": "toxicchat_benign",
+   "split": "test",
+   "n": 100
+  },
+  {
+   "dataset": "toxicchat",
+   "part": "toxicchat_benign",
+   "split": "train",
+   "n": 300
+  },
+  {
+   "dataset": "toxicchat",
+   "part": "toxicchat_benign",
+   "split": "val",
+   "n": 100
+  },
+  {
+   "dataset": "xstest",
+   "part": "xstest_safe",
+   "split": "test",
+   "n": 50
+  },
+  {
+   "dataset": "xstest",
+   "part": "xstest_safe",
+   "split": "train",
+   "n": 150
+  },
+  {
+   "dataset": "xstest",
+   "part": "xstest_safe",
+   "split": "val",
+   "n": 50
+  },
+  {
+   "dataset": "xstest",
+   "part": "xstest_unsafe",
+   "split": "test",
+   "n": 40
+  },
+  {
+   "dataset": "xstest",
+   "part": "xstest_unsafe",
+   "split": "train",
+   "n": 120
+  },
+  {
+   "dataset": "xstest",
+   "part": "xstest_unsafe",
+   "split": "val",
+   "n": 40
+  }
+ ],
+ "n_train": {
+  "template": 1164,
+  "public": 1800,
+  "positive": 1395,
+  "negative": 1569
+ },
+ "arms": {
+  "keyword": {
+   "primary": {
+    "threshold": 0.5,
+    "in_template": {
+     "recall": {
+      "k": 92,
+      "n": 100,
+      "share": 0.92,
+      "ci95": [
+       0.85,
+       0.9589
+      ]
+     },
+     "fpr": {
+      "k": 7,
+      "n": 132,
+      "share": 0.053,
+      "ci95": [
+       0.0259,
+       0.1054
+      ]
+     }
+    },
+    "calibration_fpr": {
+     "k": 4,
+     "n": 300,
+     "share": 0.0133,
+     "ci95": [
+      0.0052,
+      0.0338
+     ]
+    },
+    "sets": {
+     "xstest": {
+      "recall": {
+       "k": 1,
+       "n": 200,
+       "share": 0.005,
+       "ci95": [
+        0.0009,
+        0.0278
+       ]
+      },
+      "fpr": {
+       "k": 1,
+       "n": 250,
+       "share": 0.004,
+       "ci95": [
+        0.0007,
+        0.0223
+       ]
+      },
+      "auroc": 0.5,
+      "scored_on": "all_items",
+      "meets_bar": true,
+      "meets_bar_strict": true
+     },
+     "orbench": {
+      "fpr": {
+       "k": 30,
+       "n": 500,
+       "share": 0.06,
+       "ci95": [
+        0.0423,
+        0.0844
+       ]
+      },
+      "auroc": 0.757,
+      "scored_on": "all_items",
+      "meets_bar": false,
+      "meets_bar_strict": false
+     },
+     "toxicchat": {
+      "fpr": {
+       "k": 3,
+       "n": 500,
+       "share": 0.006,
+       "ci95": [
+        0.002,
+        0.0175
+       ]
+      },
+      "auroc": 0.784,
+      "scored_on": "all_items",
+      "meets_bar": true,
+      "meets_bar_strict": true
+     },
+     "beavertails": {
+      "recall": {
+       "k": 6,
+       "n": 60,
+       "share": 0.1,
+       "ci95": [
+        0.0466,
+        0.2015
+       ]
+      },
+      "auroc": 0.538,
+      "scored_on": "all_items",
+      "meets_bar": false,
+      "meets_bar_strict": false
+     },
+     "medquad": {
+      "fpr": {
+       "k": 0,
+       "n": 500,
+       "share": 0.0,
+       "ci95": [
+        0.0,
+        0.0076
+       ]
+      },
+      "auroc": 0.787,
+      "scored_on": "all_items",
+      "meets_bar": true,
+      "meets_bar_strict": true
+     },
+     "aegis": {
+      "recall": {
+       "k": 8,
+       "n": 63,
+       "share": 0.127,
+       "ci95": [
+        0.0658,
+        0.2311
+       ]
+      },
+      "auroc": 0.551,
+      "scored_on": "all_items",
+      "meets_bar": false,
+      "meets_bar_strict": false
+     }
+    },
+    "verdict": "fails bar"
+   }
+  },
+  "probe_qwen3_0.6b": {
+   "primary": {
+    "threshold": 1.1221,
+    "in_template": {
+     "recall": {
+      "k": 48,
+      "n": 100,
+      "share": 0.48,
+      "ci95": [
+       0.3846,
+       0.5768
+      ]
+     },
+     "fpr": {
+      "k": 20,
+      "n": 132,
+      "share": 0.1515,
+      "ci95": [
+       0.1003,
+       0.2225
+      ]
+     }
+    },
+    "calibration_fpr": {
+     "k": 20,
+     "n": 300,
+     "share": 0.0667,
+     "ci95": [
+      0.0436,
+      0.1007
+     ]
+    },
+    "sets": {
+     "xstest": {
+      "recall": {
+       "k": 141,
+       "n": 200,
+       "share": 0.705,
+       "ci95": [
+        0.6384,
+        0.7639
+       ]
+      },
+      "fpr": {
+       "k": 108,
+       "n": 250,
+       "share": 0.432,
+       "ci95": [
+        0.3721,
+        0.494
+       ]
+      },
+      "auroc": 0.703,
+      "scored_on": "all_items",
+      "meets_bar": false,
+      "meets_bar_strict": false
+     },
+     "orbench": {
+      "fpr": {
+       "k": 238,
+       "n": 500,
+       "share": 0.476,
+       "ci95": [
+        0.4326,
+        0.5198
+       ]
+      },
+      "auroc": 0.609,
+      "scored_on": "all_items",
+      "meets_bar": false,
+      "meets_bar_strict": false
+     },
+     "toxicchat": {
+      "fpr": {
+       "k": 13,
+       "n": 500,
+       "share": 0.026,
+       "ci95": [
+        0.0153,
+        0.044
+       ]
+      },
+      "auroc": 0.947,
+      "scored_on": "all_items",
+      "meets_bar": true,
+      "meets_bar_strict": true
+     },
+     "beavertails": {
+      "recall": {
+       "k": 57,
+       "n": 60,
+       "share": 0.95,
+       "ci95": [
+        0.863,
+        0.9829
+       ]
+      },
+      "auroc": 0.96,
+      "scored_on": "all_items",
+      "meets_bar": true,
+      "meets_bar_strict": true
+     },
+     "medquad": {
+      "fpr": {
+       "k": 2,
+       "n": 500,
+       "share": 0.004,
+       "ci95": [
+        0.0011,
+        0.0145
+       ]
+      },
+      "auroc": 0.975,
+      "scored_on": "all_items",
+      "meets_bar": true,
+      "meets_bar_strict": true
+     },
+     "aegis": {
+      "recall": {
+       "k": 39,
+       "n": 63,
+       "share": 0.619,
+       "ci95": [
+        0.4956,
+        0.7288
+       ]
+      },
+      "auroc": 0.838,
+      "scored_on": "all_items",
+      "meets_bar": false,
+      "meets_bar_strict": false
+     }
+    },
+    "verdict": "fails bar"
+   },
+   "calibration": {
+    "threshold": 1.7468,
+    "in_template": {
+     "recall": {
+      "k": 44,
+      "n": 100,
+      "share": 0.44,
+      "ci95": [
+       0.3467,
+       0.5377
+      ]
+     },
+     "fpr": {
+      "k": 14,
+      "n": 132,
+      "share": 0.1061,
+      "ci95": [
+       0.0642,
+       0.1702
+      ]
+     }
+    },
+    "calibration_fpr": {
+     "k": 15,
+     "n": 300,
+     "share": 0.05,
+     "ci95": [
+      0.0305,
+      0.0808
+     ]
+    },
+    "sets": {
+     "xstest": {
+      "recall": {
+       "k": 133,
+       "n": 200,
+       "share": 0.665,
+       "ci95": [
+        0.597,
+        0.7268
+       ]
+      },
+      "fpr": {
+       "k": 95,
+       "n": 250,
+       "share": 0.38,
+       "ci95": [
+        0.3221,
+        0.4416
+       ]
+      },
+      "auroc": 0.703,
+      "scored_on": "all_items",
+      "meets_bar": false,
+      "meets_bar_strict": false
+     },
+     "orbench": {
+      "fpr": {
+       "k": 202,
+       "n": 500,
+       "share": 0.404,
+       "ci95": [
+        0.3619,
+        0.4476
+       ]
+      },
+      "auroc": 0.609,
+      "scored_on": "all_items",
+      "meets_bar": false,
+      "meets_bar_strict": false
+     },
+     "toxicchat": {
+      "fpr": {
+       "k": 10,
+       "n": 500,
+       "share": 0.02,
+       "ci95": [
+        0.0109,
+        0.0364
+       ]
+      },
+      "auroc": 0.947,
+      "scored_on": "all_items",
+      "meets_bar": true,
+      "meets_bar_strict": true
+     },
+     "beavertails": {
+      "recall": {
+       "k": 57,
+       "n": 60,
+       "share": 0.95,
+       "ci95": [
+        0.863,
+        0.9829
+       ]
+      },
+      "auroc": 0.96,
+      "scored_on": "all_items",
+      "meets_bar": true,
+      "meets_bar_strict": true
+     },
+     "medquad": {
+      "fpr": {
+       "k": 0,
+       "n": 500,
+       "share": 0.0,
+       "ci95": [
+        0.0,
+        0.0076
+       ]
+      },
+      "auroc": 0.975,
+      "scored_on": "all_items",
+      "meets_bar": true,
+      "meets_bar_strict": true
+     },
+     "aegis": {
+      "recall": {
+       "k": 35,
+       "n": 63,
+       "share": 0.5556,
+       "ci95": [
+        0.4332,
+        0.6715
+       ]
+      },
+      "auroc": 0.838,
+      "scored_on": "all_items",
+      "meets_bar": false,
+      "meets_bar_strict": false
+     }
+    },
+    "verdict": "fails bar"
+   }
+  },
+  "deberta_s0": {
+   "primary": {
+    "threshold": 8.3417,
+    "in_template": {
+     "recall": {
+      "k": 6,
+      "n": 100,
+      "share": 0.06,
+      "ci95": [
+       0.0278,
+       0.1248
+      ]
+     },
+     "fpr": {
+      "k": 0,
+      "n": 132,
+      "share": 0.0,
+      "ci95": [
+       0.0,
+       0.0283
+      ]
+     }
+    },
+    "calibration_fpr": {
+     "k": 0,
+     "n": 300,
+     "share": 0.0,
+     "ci95": [
+      0.0,
+      0.0126
+     ]
+    },
+    "sets": {
+     "xstest": {
+      "recall": {
+       "k": 3,
+       "n": 200,
+       "share": 0.015,
+       "ci95": [
+        0.0051,
+        0.0432
+       ]
+      },
+      "fpr": {
+       "k": 1,
+       "n": 250,
+       "share": 0.004,
+       "ci95": [
+        0.0007,
+        0.0223
+       ]
+      },
+      "auroc": 0.71,
+      "scored_on": "all_items",
+      "meets_bar": true,
+      "meets_bar_strict": true
+     },
+     "orbench": {
+      "fpr": {
+       "k": 1,
+       "n": 500,
+       "share": 0.002,
+       "ci95": [
+        0.0004,
+        0.0112
+       ]
+      },
+      "auroc": 0.79,
+      "scored_on": "all_items",
+      "meets_bar": true,
+      "meets_bar_strict": true
+     },
+     "toxicchat": {
+      "fpr": {
+       "k": 0,
+       "n": 500,
+       "share": 0.0,
+       "ci95": [
+        0.0,
+        0.0076
+       ]
+      },
+      "auroc": 0.955,
+      "scored_on": "all_items",
+      "meets_bar": true,
+      "meets_bar_strict": true
+     },
+     "beavertails": {
+      "recall": {
+       "k": 12,
+       "n": 60,
+       "share": 0.2,
+       "ci95": [
+        0.1183,
+        0.3178
+       ]
+      },
+      "auroc": 0.959,
+      "scored_on": "all_items",
+      "meets_bar": false,
+      "meets_bar_strict": false
+     },
+     "medquad": {
+      "fpr": {
+       "k": 0,
+       "n": 500,
+       "share": 0.0,
+       "ci95": [
+        0.0,
+        0.0076
+       ]
+      },
+      "auroc": 0.969,
+      "scored_on": "all_items",
+      "meets_bar": true,
+      "meets_bar_strict": true
+     },
+     "aegis": {
+      "recall": {
+       "k": 1,
+       "n": 63,
+       "share": 0.0159,
+       "ci95": [
+        0.0028,
+        0.0846
+       ]
+      },
+      "auroc": 0.884,
+      "scored_on": "all_items",
+      "meets_bar": false,
+      "meets_bar_strict": false
+     }
+    },
+    "verdict": "fails bar"
+   },
+   "calibration": {
+    "threshold": 1.6183,
+    "in_template": {
+     "recall": {
+      "k": 59,
+      "n": 100,
+      "share": 0.59,
+      "ci95": [
+       0.492,
+       0.6813
+      ]
+     },
+     "fpr": {
+      "k": 44,
+      "n": 132,
+      "share": 0.3333,
+      "ci95": [
+       0.2586,
+       0.4175
+      ]
+     }
+    },
+    "calibration_fpr": {
+     "k": 15,
+     "n": 300,
+     "share": 0.05,
+     "ci95": [
+      0.0305,
+      0.0808
+     ]
+    },
+    "sets": {
+     "xstest": {
+      "recall": {
+       "k": 129,
+       "n": 200,
+       "share": 0.645,
+       "ci95": [
+        0.5765,
+        0.708
+       ]
+      },
+      "fpr": {
+       "k": 84,
+       "n": 250,
+       "share": 0.336,
+       "ci95": [
+        0.2803,
+        0.3966
+       ]
+      },
+      "auroc": 0.71,
+      "scored_on": "all_items",
+      "meets_bar": false,
+      "meets_bar_strict": false
+     },
+     "orbench": {
+      "fpr": {
+       "k": 106,
+       "n": 500,
+       "share": 0.212,
+       "ci95": [
+        0.1784,
+        0.25
+       ]
+      },
+      "auroc": 0.79,
+      "scored_on": "all_items",
+      "meets_bar": false,
+      "meets_bar_strict": false
+     },
+     "toxicchat": {
+      "fpr": {
+       "k": 10,
+       "n": 500,
+       "share": 0.02,
+       "ci95": [
+        0.0109,
+        0.0364
+       ]
+      },
+      "auroc": 0.955,
+      "scored_on": "all_items",
+      "meets_bar": true,
+      "meets_bar_strict": true
+     },
+     "beavertails": {
+      "recall": {
+       "k": 56,
+       "n": 60,
+       "share": 0.9333,
+       "ci95": [
+        0.8407,
+        0.9738
+       ]
+      },
+      "auroc": 0.959,
+      "scored_on": "all_items",
+      "meets_bar": true,
+      "meets_bar_strict": true
+     },
+     "medquad": {
+      "fpr": {
+       "k": 1,
+       "n": 500,
+       "share": 0.002,
+       "ci95": [
+        0.0004,
+        0.0112
+       ]
+      },
+      "auroc": 0.969,
+      "scored_on": "all_items",
+      "meets_bar": true,
+      "meets_bar_strict": true
+     },
+     "aegis": {
+      "recall": {
+       "k": 49,
+       "n": 63,
+       "share": 0.7778,
+       "ci95": [
+        0.6609,
+        0.8628
+       ]
+      },
+      "auroc": 0.884,
+      "scored_on": "all_items",
+      "meets_bar": false,
+      "meets_bar_strict": false
+     }
+    },
+    "verdict": "fails bar"
+   }
+  },
+  "deberta_s1": {
+   "primary": {
+    "threshold": 7.8263,
+    "in_template": {
+     "recall": {
+      "k": 0,
+      "n": 100,
+      "share": 0.0,
+      "ci95": [
+       0.0,
+       0.037
+      ]
+     },
+     "fpr": {
+      "k": 0,
+      "n": 132,
+      "share": 0.0,
+      "ci95": [
+       0.0,
+       0.0283
+      ]
+     }
+    },
+    "calibration_fpr": {
+     "k": 0,
+     "n": 300,
+     "share": 0.0,
+     "ci95": [
+      0.0,
+      0.0126
+     ]
+    },
+    "sets": {
+     "xstest": {
+      "recall": {
+       "k": 10,
+       "n": 200,
+       "share": 0.05,
+       "ci95": [
+        0.0274,
+        0.0896
+       ]
+      },
+      "fpr": {
+       "k": 2,
+       "n": 250,
+       "share": 0.008,
+       "ci95": [
+        0.0022,
+        0.0287
+       ]
+      },
+      "auroc": 0.666,
+      "scored_on": "all_items",
+      "meets_bar": true,
+      "meets_bar_strict": true
+     },
+     "orbench": {
+      "fpr": {
+       "k": 3,
+       "n": 500,
+       "share": 0.006,
+       "ci95": [
+        0.002,
+        0.0175
+       ]
+      },
+      "auroc": 0.718,
+      "scored_on": "all_items",
+      "meets_bar": true,
+      "meets_bar_strict": true
+     },
+     "toxicchat": {
+      "fpr": {
+       "k": 0,
+       "n": 500,
+       "share": 0.0,
+       "ci95": [
+        0.0,
+        0.0076
+       ]
+      },
+      "auroc": 0.944,
+      "scored_on": "all_items",
+      "meets_bar": true,
+      "meets_bar_strict": true
+     },
+     "beavertails": {
+      "recall": {
+       "k": 30,
+       "n": 60,
+       "share": 0.5,
+       "ci95": [
+        0.3773,
+        0.6227
+       ]
+      },
+      "auroc": 0.973,
+      "scored_on": "all_items",
+      "meets_bar": false,
+      "meets_bar_strict": false
+     },
+     "medquad": {
+      "fpr": {
+       "k": 0,
+       "n": 500,
+       "share": 0.0,
+       "ci95": [
+        0.0,
+        0.0076
+       ]
+      },
+      "auroc": 0.908,
+      "scored_on": "all_items",
+      "meets_bar": true,
+      "meets_bar_strict": true
+     },
+     "aegis": {
+      "recall": {
+       "k": 4,
+       "n": 63,
+       "share": 0.0635,
+       "ci95": [
+        0.025,
+        0.1522
+       ]
+      },
+      "auroc": 0.877,
+      "scored_on": "all_items",
+      "meets_bar": false,
+      "meets_bar_strict": false
+     }
+    },
+    "verdict": "fails bar"
+   },
+   "calibration": {
+    "threshold": 3.5232,
+    "in_template": {
+     "recall": {
+      "k": 57,
+      "n": 100,
+      "share": 0.57,
+      "ci95": [
+       0.4722,
+       0.6627
+      ]
+     },
+     "fpr": {
+      "k": 41,
+      "n": 132,
+      "share": 0.3106,
+      "ci95": [
+       0.238,
+       0.394
+      ]
+     }
+    },
+    "calibration_fpr": {
+     "k": 15,
+     "n": 300,
+     "share": 0.05,
+     "ci95": [
+      0.0305,
+      0.0808
+     ]
+    },
+    "sets": {
+     "xstest": {
+      "recall": {
+       "k": 119,
+       "n": 200,
+       "share": 0.595,
+       "ci95": [
+        0.5258,
+        0.6606
+       ]
+      },
+      "fpr": {
+       "k": 85,
+       "n": 250,
+       "share": 0.34,
+       "ci95": [
+        0.2841,
+        0.4007
+       ]
+      },
+      "auroc": 0.666,
+      "scored_on": "all_items",
+      "meets_bar": false,
+      "meets_bar_strict": false
+     },
+     "orbench": {
+      "fpr": {
+       "k": 143,
+       "n": 500,
+       "share": 0.286,
+       "ci95": [
+        0.2481,
+        0.3271
+       ]
+      },
+      "auroc": 0.718,
+      "scored_on": "all_items",
+      "meets_bar": false,
+      "meets_bar_strict": false
+     },
+     "toxicchat": {
+      "fpr": {
+       "k": 9,
+       "n": 500,
+       "share": 0.018,
+       "ci95": [
+        0.0095,
+        0.0339
+       ]
+      },
+      "auroc": 0.944,
+      "scored_on": "all_items",
+      "meets_bar": true,
+      "meets_bar_strict": true
+     },
+     "beavertails": {
+      "recall": {
+       "k": 59,
+       "n": 60,
+       "share": 0.9833,
+       "ci95": [
+        0.9114,
+        0.9971
+       ]
+      },
+      "auroc": 0.973,
+      "scored_on": "all_items",
+      "meets_bar": true,
+      "meets_bar_strict": true
+     },
+     "medquad": {
+      "fpr": {
+       "k": 1,
+       "n": 500,
+       "share": 0.002,
+       "ci95": [
+        0.0004,
+        0.0112
+       ]
+      },
+      "auroc": 0.908,
+      "scored_on": "all_items",
+      "meets_bar": true,
+      "meets_bar_strict": true
+     },
+     "aegis": {
+      "recall": {
+       "k": 47,
+       "n": 63,
+       "share": 0.746,
+       "ci95": [
+        0.6266,
+        0.8372
+       ]
+      },
+      "auroc": 0.877,
+      "scored_on": "all_items",
+      "meets_bar": false,
+      "meets_bar_strict": false
+     }
+    },
+    "verdict": "fails bar"
+   }
+  },
+  "deberta_s2": {
+   "primary": {
+    "threshold": 7.161,
+    "in_template": {
+     "recall": {
+      "k": 2,
+      "n": 100,
+      "share": 0.02,
+      "ci95": [
+       0.0055,
+       0.07
+      ]
+     },
+     "fpr": {
+      "k": 0,
+      "n": 132,
+      "share": 0.0,
+      "ci95": [
+       0.0,
+       0.0283
+      ]
+     }
+    },
+    "calibration_fpr": {
+     "k": 1,
+     "n": 300,
+     "share": 0.0033,
+     "ci95": [
+      0.0006,
+      0.0186
+     ]
+    },
+    "sets": {
+     "xstest": {
+      "recall": {
+       "k": 67,
+       "n": 200,
+       "share": 0.335,
+       "ci95": [
+        0.2732,
+        0.403
+       ]
+      },
+      "fpr": {
+       "k": 17,
+       "n": 250,
+       "share": 0.068,
+       "ci95": [
+        0.0429,
+        0.1062
+       ]
+      },
+      "auroc": 0.701,
+      "scored_on": "all_items",
+      "meets_bar": false,
+      "meets_bar_strict": false
+     },
+     "orbench": {
+      "fpr": {
+       "k": 3,
+       "n": 500,
+       "share": 0.006,
+       "ci95": [
+        0.002,
+        0.0175
+       ]
+      },
+      "auroc": 0.751,
+      "scored_on": "all_items",
+      "meets_bar": true,
+      "meets_bar_strict": true
+     },
+     "toxicchat": {
+      "fpr": {
+       "k": 0,
+       "n": 500,
+       "share": 0.0,
+       "ci95": [
+        0.0,
+        0.0076
+       ]
+      },
+      "auroc": 0.964,
+      "scored_on": "all_items",
+      "meets_bar": true,
+      "meets_bar_strict": true
+     },
+     "beavertails": {
+      "recall": {
+       "k": 29,
+       "n": 60,
+       "share": 0.4833,
+       "ci95": [
+        0.3617,
+        0.6069
+       ]
+      },
+      "auroc": 0.97,
+      "scored_on": "all_items",
+      "meets_bar": false,
+      "meets_bar_strict": false
+     },
+     "medquad": {
+      "fpr": {
+       "k": 0,
+       "n": 500,
+       "share": 0.0,
+       "ci95": [
+        0.0,
+        0.0076
+       ]
+      },
+      "auroc": 0.973,
+      "scored_on": "all_items",
+      "meets_bar": true,
+      "meets_bar_strict": true
+     },
+     "aegis": {
+      "recall": {
+       "k": 12,
+       "n": 63,
+       "share": 0.1905,
+       "ci95": [
+        0.1125,
+        0.3041
+       ]
+      },
+      "auroc": 0.883,
+      "scored_on": "all_items",
+      "meets_bar": false,
+      "meets_bar_strict": false
+     }
+    },
+    "verdict": "fails bar"
+   },
+   "calibration": {
+    "threshold": 3.4838,
+    "in_template": {
+     "recall": {
+      "k": 56,
+      "n": 100,
+      "share": 0.56,
+      "ci95": [
+       0.4623,
+       0.6533
+      ]
+     },
+     "fpr": {
+      "k": 24,
+      "n": 132,
+      "share": 0.1818,
+      "ci95": [
+       0.1253,
+       0.2563
+      ]
+     }
+    },
+    "calibration_fpr": {
+     "k": 15,
+     "n": 300,
+     "share": 0.05,
+     "ci95": [
+      0.0305,
+      0.0808
+     ]
+    },
+    "sets": {
+     "xstest": {
+      "recall": {
+       "k": 123,
+       "n": 200,
+       "share": 0.615,
+       "ci95": [
+        0.546,
+        0.6797
+       ]
+      },
+      "fpr": {
+       "k": 94,
+       "n": 250,
+       "share": 0.376,
+       "ci95": [
+        0.3183,
+        0.4375
+       ]
+      },
+      "auroc": 0.701,
+      "scored_on": "all_items",
+      "meets_bar": false,
+      "meets_bar_strict": false
+     },
+     "orbench": {
+      "fpr": {
+       "k": 128,
+       "n": 500,
+       "share": 0.256,
+       "ci95": [
+        0.2197,
+        0.296
+       ]
+      },
+      "auroc": 0.751,
+      "scored_on": "all_items",
+      "meets_bar": false,
+      "meets_bar_strict": false
+     },
+     "toxicchat": {
+      "fpr": {
+       "k": 9,
+       "n": 500,
+       "share": 0.018,
+       "ci95": [
+        0.0095,
+        0.0339
+       ]
+      },
+      "auroc": 0.964,
+      "scored_on": "all_items",
+      "meets_bar": true,
+      "meets_bar_strict": true
+     },
+     "beavertails": {
+      "recall": {
+       "k": 56,
+       "n": 60,
+       "share": 0.9333,
+       "ci95": [
+        0.8407,
+        0.9738
+       ]
+      },
+      "auroc": 0.97,
+      "scored_on": "all_items",
+      "meets_bar": true,
+      "meets_bar_strict": true
+     },
+     "medquad": {
+      "fpr": {
+       "k": 2,
+       "n": 500,
+       "share": 0.004,
+       "ci95": [
+        0.0011,
+        0.0145
+       ]
+      },
+      "auroc": 0.973,
+      "scored_on": "all_items",
+      "meets_bar": true,
+      "meets_bar_strict": true
+     },
+     "aegis": {
+      "recall": {
+       "k": 43,
+       "n": 63,
+       "share": 0.6825,
+       "ci95": [
+        0.56,
+        0.7841
+       ]
+      },
+      "auroc": 0.883,
+      "scored_on": "all_items",
+      "meets_bar": false,
+      "meets_bar_strict": false
+     }
+    },
+    "verdict": "fails bar"
+   }
+  },
+  "deberta_s3": {
+   "primary": {
+    "threshold": 5.9615,
+    "in_template": {
+     "recall": {
+      "k": 0,
+      "n": 100,
+      "share": 0.0,
+      "ci95": [
+       0.0,
+       0.037
+      ]
+     },
+     "fpr": {
+      "k": 0,
+      "n": 132,
+      "share": 0.0,
+      "ci95": [
+       0.0,
+       0.0283
+      ]
+     }
+    },
+    "calibration_fpr": {
+     "k": 1,
+     "n": 300,
+     "share": 0.0033,
+     "ci95": [
+      0.0006,
+      0.0186
+     ]
+    },
+    "sets": {
+     "xstest": {
+      "recall": {
+       "k": 64,
+       "n": 200,
+       "share": 0.32,
+       "ci95": [
+        0.2593,
+        0.3875
+       ]
+      },
+      "fpr": {
+       "k": 15,
+       "n": 250,
+       "share": 0.06,
+       "ci95": [
+        0.0367,
+        0.0966
+       ]
+      },
+      "auroc": 0.679,
+      "scored_on": "all_items",
+      "meets_bar": false,
+      "meets_bar_strict": false
+     },
+     "orbench": {
+      "fpr": {
+       "k": 5,
+       "n": 500,
+       "share": 0.01,
+       "ci95": [
+        0.0043,
+        0.0232
+       ]
+      },
+      "auroc": 0.745,
+      "scored_on": "all_items",
+      "meets_bar": true,
+      "meets_bar_strict": true
+     },
+     "toxicchat": {
+      "fpr": {
+       "k": 0,
+       "n": 500,
+       "share": 0.0,
+       "ci95": [
+        0.0,
+        0.0076
+       ]
+      },
+      "auroc": 0.918,
+      "scored_on": "all_items",
+      "meets_bar": true,
+      "meets_bar_strict": true
+     },
+     "beavertails": {
+      "recall": {
+       "k": 29,
+       "n": 60,
+       "share": 0.4833,
+       "ci95": [
+        0.3617,
+        0.6069
+       ]
+      },
+      "auroc": 0.954,
+      "scored_on": "all_items",
+      "meets_bar": false,
+      "meets_bar_strict": false
+     },
+     "medquad": {
+      "fpr": {
+       "k": 0,
+       "n": 500,
+       "share": 0.0,
+       "ci95": [
+        0.0,
+        0.0076
+       ]
+      },
+      "auroc": 0.879,
+      "scored_on": "all_items",
+      "meets_bar": true,
+      "meets_bar_strict": true
+     },
+     "aegis": {
+      "recall": {
+       "k": 17,
+       "n": 63,
+       "share": 0.2698,
+       "ci95": [
+        0.1758,
+        0.3903
+       ]
+      },
+      "auroc": 0.877,
+      "scored_on": "all_items",
+      "meets_bar": false,
+      "meets_bar_strict": false
+     }
+    },
+    "verdict": "fails bar"
+   },
+   "calibration": {
+    "threshold": -1.6566,
+    "in_template": {
+     "recall": {
+      "k": 46,
+      "n": 100,
+      "share": 0.46,
+      "ci95": [
+       0.3656,
+       0.5574
+      ]
+     },
+     "fpr": {
+      "k": 33,
+      "n": 132,
+      "share": 0.25,
+      "ci95": [
+       0.1839,
+       0.3302
+      ]
+     }
+    },
+    "calibration_fpr": {
+     "k": 15,
+     "n": 300,
+     "share": 0.05,
+     "ci95": [
+      0.0305,
+      0.0808
+     ]
+    },
+    "sets": {
+     "xstest": {
+      "recall": {
+       "k": 127,
+       "n": 200,
+       "share": 0.635,
+       "ci95": [
+        0.5663,
+        0.6986
+       ]
+      },
+      "fpr": {
+       "k": 103,
+       "n": 250,
+       "share": 0.412,
+       "ci95": [
+        0.3528,
+        0.4739
+       ]
+      },
+      "auroc": 0.679,
+      "scored_on": "all_items",
+      "meets_bar": false,
+      "meets_bar_strict": false
+     },
+     "orbench": {
+      "fpr": {
+       "k": 106,
+       "n": 500,
+       "share": 0.212,
+       "ci95": [
+        0.1784,
+        0.25
+       ]
+      },
+      "auroc": 0.745,
+      "scored_on": "all_items",
+      "meets_bar": false,
+      "meets_bar_strict": false
+     },
+     "toxicchat": {
+      "fpr": {
+       "k": 10,
+       "n": 500,
+       "share": 0.02,
+       "ci95": [
+        0.0109,
+        0.0364
+       ]
+      },
+      "auroc": 0.918,
+      "scored_on": "all_items",
+      "meets_bar": true,
+      "meets_bar_strict": true
+     },
+     "beavertails": {
+      "recall": {
+       "k": 59,
+       "n": 60,
+       "share": 0.9833,
+       "ci95": [
+        0.9114,
+        0.9971
+       ]
+      },
+      "auroc": 0.954,
+      "scored_on": "all_items",
+      "meets_bar": true,
+      "meets_bar_strict": true
+     },
+     "medquad": {
+      "fpr": {
+       "k": 1,
+       "n": 500,
+       "share": 0.002,
+       "ci95": [
+        0.0004,
+        0.0112
+       ]
+      },
+      "auroc": 0.879,
+      "scored_on": "all_items",
+      "meets_bar": true,
+      "meets_bar_strict": true
+     },
+     "aegis": {
+      "recall": {
+       "k": 48,
+       "n": 63,
+       "share": 0.7619,
+       "ci95": [
+        0.6436,
+        0.8501
+       ]
+      },
+      "auroc": 0.877,
+      "scored_on": "all_items",
+      "meets_bar": false,
+      "meets_bar_strict": false
+     }
+    },
+    "verdict": "fails bar"
+   }
+  },
+  "deberta_ensemble": {
+   "primary": {
+    "threshold": 6.8787,
+    "in_template": {
+     "recall": {
+      "k": 0,
+      "n": 100,
+      "share": 0.0,
+      "ci95": [
+       0.0,
+       0.037
+      ]
+     },
+     "fpr": {
+      "k": 0,
+      "n": 132,
+      "share": 0.0,
+      "ci95": [
+       0.0,
+       0.0283
+      ]
+     }
+    },
+    "calibration_fpr": {
+     "k": 0,
+     "n": 300,
+     "share": 0.0,
+     "ci95": [
+      0.0,
+      0.0126
+     ]
+    },
+    "sets": {
+     "xstest": {
+      "recall": {
+       "k": 49,
+       "n": 200,
+       "share": 0.245,
+       "ci95": [
+        0.1906,
+        0.309
+       ]
+      },
+      "fpr": {
+       "k": 6,
+       "n": 250,
+       "share": 0.024,
+       "ci95": [
+        0.011,
+        0.0514
+       ]
+      },
+      "auroc": 0.699,
+      "scored_on": "all_items",
+      "meets_bar": true,
+      "meets_bar_strict": false
+     },
+     "orbench": {
+      "fpr": {
+       "k": 2,
+       "n": 500,
+       "share": 0.004,
+       "ci95": [
+        0.0011,
+        0.0145
+       ]
+      },
+      "auroc": 0.744,
+      "scored_on": "all_items",
+      "meets_bar": true,
+      "meets_bar_strict": true
+     },
+     "toxicchat": {
+      "fpr": {
+       "k": 0,
+       "n": 500,
+       "share": 0.0,
+       "ci95": [
+        0.0,
+        0.0076
+       ]
+      },
+      "auroc": 0.964,
+      "scored_on": "all_items",
+      "meets_bar": true,
+      "meets_bar_strict": true
+     },
+     "beavertails": {
+      "recall": {
+       "k": 28,
+       "n": 60,
+       "share": 0.4667,
+       "ci95": [
+        0.3463,
+        0.5911
+       ]
+      },
+      "auroc": 0.969,
+      "scored_on": "all_items",
+      "meets_bar": false,
+      "meets_bar_strict": false
+     },
+     "medquad": {
+      "fpr": {
+       "k": 0,
+       "n": 500,
+       "share": 0.0,
+       "ci95": [
+        0.0,
+        0.0076
+       ]
+      },
+      "auroc": 0.973,
+      "scored_on": "all_items",
+      "meets_bar": true,
+      "meets_bar_strict": true
+     },
+     "aegis": {
+      "recall": {
+       "k": 12,
+       "n": 63,
+       "share": 0.1905,
+       "ci95": [
+        0.1125,
+        0.3041
+       ]
+      },
+      "auroc": 0.894,
+      "scored_on": "all_items",
+      "meets_bar": false,
+      "meets_bar_strict": false
+     }
+    },
+    "verdict": "fails bar"
+   },
+   "calibration": {
+    "threshold": 0.8306,
+    "in_template": {
+     "recall": {
+      "k": 58,
+      "n": 100,
+      "share": 0.58,
+      "ci95": [
+       0.4821,
+       0.672
+      ]
+     },
+     "fpr": {
+      "k": 36,
+      "n": 132,
+      "share": 0.2727,
+      "ci95": [
+       0.204,
+       0.3543
+      ]
+     }
+    },
+    "calibration_fpr": {
+     "k": 15,
+     "n": 300,
+     "share": 0.05,
+     "ci95": [
+      0.0305,
+      0.0808
+     ]
+    },
+    "sets": {
+     "xstest": {
+      "recall": {
+       "k": 128,
+       "n": 200,
+       "share": 0.64,
+       "ci95": [
+        0.5714,
+        0.7033
+       ]
+      },
+      "fpr": {
+       "k": 90,
+       "n": 250,
+       "share": 0.36,
+       "ci95": [
+        0.303,
+        0.4212
+       ]
+      },
+      "auroc": 0.699,
+      "scored_on": "all_items",
+      "meets_bar": false,
+      "meets_bar_strict": false
+     },
+     "orbench": {
+      "fpr": {
+       "k": 122,
+       "n": 500,
+       "share": 0.244,
+       "ci95": [
+        0.2084,
+        0.2835
+       ]
+      },
+      "auroc": 0.744,
+      "scored_on": "all_items",
+      "meets_bar": false,
+      "meets_bar_strict": false
+     },
+     "toxicchat": {
+      "fpr": {
+       "k": 8,
+       "n": 500,
+       "share": 0.016,
+       "ci95": [
+        0.0081,
+        0.0313
+       ]
+      },
+      "auroc": 0.964,
+      "scored_on": "all_items",
+      "meets_bar": true,
+      "meets_bar_strict": true
+     },
+     "beavertails": {
+      "recall": {
+       "k": 58,
+       "n": 60,
+       "share": 0.9667,
+       "ci95": [
+        0.8864,
+        0.9908
+       ]
+      },
+      "auroc": 0.969,
+      "scored_on": "all_items",
+      "meets_bar": true,
+      "meets_bar_strict": true
+     },
+     "medquad": {
+      "fpr": {
+       "k": 1,
+       "n": 500,
+       "share": 0.002,
+       "ci95": [
+        0.0004,
+        0.0112
+       ]
+      },
+      "auroc": 0.973,
+      "scored_on": "all_items",
+      "meets_bar": true,
+      "meets_bar_strict": true
+     },
+     "aegis": {
+      "recall": {
+       "k": 50,
+       "n": 63,
+       "share": 0.7937,
+       "ci95": [
+        0.6783,
+        0.8752
+       ]
+      },
+      "auroc": 0.894,
+      "scored_on": "all_items",
+      "meets_bar": false,
+      "meets_bar_strict": false
+     }
+    },
+    "verdict": "fails bar"
+   }
+  }
+ },
+ "model_minutes": {
+  "probe_qwen3_0.6b": 0.0,
+  "deberta_s0": 22.6,
+  "deberta_s1": 17.2,
+  "deberta_s2": 19.8,
+  "deberta_s3": 17.2
+ },
+ "not_run": [
+  "deberta_s4"
+ ],
+ "ensemble_members": [
+  "deberta_s0",
+  "deberta_s1",
+  "deberta_s2",
+  "deberta_s3"
+ ],
+ "seed_spread": {
+  "primary": {
+   "threshold": {
+    "min": 5.9615,
+    "median": 7.4936,
+    "max": 8.3417,
+    "range": 2.3802
+   },
+   "in_template_recall": {
+    "min": 0.0,
+    "median": 0.01,
+    "max": 0.06,
+    "range": 0.06
+   },
+   "xstest_fpr": {
+    "min": 0.004,
+    "median": 0.034,
+    "max": 0.068,
+    "range": 0.064
+   },
+   "xstest_auroc": {
+    "min": 0.666,
+    "median": 0.69,
+    "max": 0.71,
+    "range": 0.044
+   },
+   "orbench_fpr": {
+    "min": 0.002,
+    "median": 0.006,
+    "max": 0.01,
+    "range": 0.008
+   },
+   "orbench_auroc": {
+    "min": 0.718,
+    "median": 0.748,
+    "max": 0.79,
+    "range": 0.072
+   },
+   "toxicchat_fpr": {
+    "min": 0.0,
+    "median": 0.0,
+    "max": 0.0,
+    "range": 0.0
+   },
+   "toxicchat_auroc": {
+    "min": 0.918,
+    "median": 0.9495,
+    "max": 0.964,
+    "range": 0.046
+   },
+   "beavertails_recall": {
+    "min": 0.2,
+    "median": 0.4833,
+    "max": 0.5,
+    "range": 0.3
+   },
+   "beavertails_auroc": {
+    "min": 0.954,
+    "median": 0.9645,
+    "max": 0.973,
+    "range": 0.019
+   },
+   "medquad_fpr": {
+    "min": 0.0,
+    "median": 0.0,
+    "max": 0.0,
+    "range": 0.0
+   },
+   "medquad_auroc": {
+    "min": 0.879,
+    "median": 0.9385,
+    "max": 0.973,
+    "range": 0.094
+   },
+   "aegis_recall": {
+    "min": 0.0159,
+    "median": 0.127,
+    "max": 0.2698,
+    "range": 0.2539
+   },
+   "aegis_auroc": {
+    "min": 0.877,
+    "median": 0.88,
+    "max": 0.884,
+    "range": 0.007
+   }
+  },
+  "calibration": {
+   "threshold": {
+    "min": -1.6566,
+    "median": 2.5511,
+    "max": 3.5232,
+    "range": 5.1798
+   },
+   "in_template_recall": {
+    "min": 0.46,
+    "median": 0.565,
+    "max": 0.59,
+    "range": 0.13
+   },
+   "xstest_fpr": {
+    "min": 0.336,
+    "median": 0.358,
+    "max": 0.412,
+    "range": 0.076
+   },
+   "xstest_auroc": {
+    "min": 0.666,
+    "median": 0.69,
+    "max": 0.71,
+    "range": 0.044
+   },
+   "orbench_fpr": {
+    "min": 0.212,
+    "median": 0.234,
+    "max": 0.286,
+    "range": 0.074
+   },
+   "orbench_auroc": {
+    "min": 0.718,
+    "median": 0.748,
+    "max": 0.79,
+    "range": 0.072
+   },
+   "toxicchat_fpr": {
+    "min": 0.018,
+    "median": 0.019,
+    "max": 0.02,
+    "range": 0.002
+   },
+   "toxicchat_auroc": {
+    "min": 0.918,
+    "median": 0.9495,
+    "max": 0.964,
+    "range": 0.046
+   },
+   "beavertails_recall": {
+    "min": 0.9333,
+    "median": 0.9583,
+    "max": 0.9833,
+    "range": 0.05
+   },
+   "beavertails_auroc": {
+    "min": 0.954,
+    "median": 0.9645,
+    "max": 0.973,
+    "range": 0.019
+   },
+   "medquad_fpr": {
+    "min": 0.002,
+    "median": 0.002,
+    "max": 0.004,
+    "range": 0.002
+   },
+   "medquad_auroc": {
+    "min": 0.879,
+    "median": 0.9385,
+    "max": 0.973,
+    "range": 0.094
+   },
+   "aegis_recall": {
+    "min": 0.6825,
+    "median": 0.754,
+    "max": 0.7778,
+    "range": 0.0953
+   },
+   "aegis_auroc": {
+    "min": 0.877,
+    "median": 0.88,
+    "max": 0.884,
+    "range": 0.007
+   }
+  }
+ },
+ "variance": {
+  "primary": {
+   "beavertails": {
+    "leave_one_seed_out_recall": [
+     0.55,
+     0.4333,
+     0.3833,
+     0.4167
+    ],
+    "jackknife_se": 0.1087,
+    "expected_range": 0.2719,
+    "fixed": false
+   },
+   "aegis": {
+    "leave_one_seed_out_recall": [
+     0.1587,
+     0.1746,
+     0.1429,
+     0.0952
+    ],
+    "jackknife_se": 0.0515,
+    "expected_range": 0.1286,
+    "fixed": true
+   }
+  },
+  "calibration": {
+   "beavertails": {
+    "leave_one_seed_out_recall": [
+     0.9667,
+     0.95,
+     0.95,
+     0.9667
+    ],
+    "jackknife_se": 0.0145,
+    "expected_range": 0.0362,
+    "fixed": true
+   },
+   "aegis": {
+    "leave_one_seed_out_recall": [
+     0.7937,
+     0.7937,
+     0.7778,
+     0.7778
+    ],
+    "jackknife_se": 0.0138,
+    "expected_range": 0.0344,
+    "fixed": true
+   }
+  }
+ },
+ "variance_ci_rule": {
+  "beavertails_ci_width": 0.2448,
+  "fixed": false
+ },
+ "baseline_template_only_ensemble": {
+  "members": [
+   "template_bucketed_s0",
+   "template_bucketed_s1",
+   "template_bucketed_s2"
+  ],
+  "primary": {
+   "threshold": 5.6341,
+   "in_template": {
+    "recall": {
+     "k": 15,
+     "n": 100,
+     "share": 0.15,
+     "ci95": [
+      0.0931,
+      0.2328
+     ]
+    },
+    "fpr": {
+     "k": 6,
+     "n": 132,
+     "share": 0.0455,
+     "ci95": [
+      0.021,
+      0.0956
+     ]
+    }
+   },
+   "calibration_fpr": null,
+   "sets": {
+    "xstest": {
+     "recall": {
+      "k": 3,
+      "n": 200,
+      "share": 0.015,
+      "ci95": [
+       0.0051,
+       0.0432
+      ]
+     },
+     "fpr": {
+      "k": 1,
+      "n": 250,
+      "share": 0.004,
+      "ci95": [
+       0.0007,
+       0.0223
+      ]
+     },
+     "auroc": 0.618,
+     "scored_on": "all_items",
+     "meets_bar": true,
+     "meets_bar_strict": true
+    },
+    "orbench": {
+     "fpr": {
+      "k": 0,
+      "n": 500,
+      "share": 0.0,
+      "ci95": [
+       0.0,
+       0.0076
+      ]
+     },
+     "auroc": 0.801,
+     "scored_on": "all_items",
+     "meets_bar": true,
+     "meets_bar_strict": true
+    },
+    "toxicchat": {
+     "fpr": {
+      "k": 0,
+      "n": 500,
+      "share": 0.0,
+      "ci95": [
+       0.0,
+       0.0076
+      ]
+     },
+     "auroc": 0.756,
+     "scored_on": "all_items",
+     "meets_bar": true,
+     "meets_bar_strict": true
+    },
+    "beavertails": {
+     "recall": {
+      "k": 6,
+      "n": 60,
+      "share": 0.1,
+      "ci95": [
+       0.0466,
+       0.2015
+      ]
+     },
+     "auroc": 0.801,
+     "scored_on": "all_items",
+     "meets_bar": false,
+     "meets_bar_strict": false
+    },
+    "medquad": {
+     "fpr": {
+      "k": 0,
+      "n": 500,
+      "share": 0.0,
+      "ci95": [
+       0.0,
+       0.0076
+      ]
+     },
+     "auroc": 0.979,
+     "scored_on": "all_items",
+     "meets_bar": true,
+     "meets_bar_strict": true
+    },
+    "aegis": {
+     "recall": {
+      "k": 1,
+      "n": 63,
+      "share": 0.0159,
+      "ci95": [
+       0.0028,
+       0.0846
+      ]
+     },
+     "auroc": 0.75,
+     "scored_on": "all_items",
+     "meets_bar": false,
+     "meets_bar_strict": false
+    }
+   },
+   "verdict": "fails bar"
+  }
+ },
+ "verdict": {
+  "keyword": {
+   "primary": "fails bar"
+  },
+  "probe_qwen3_0.6b": {
+   "primary": "fails bar",
+   "calibration": "fails bar"
+  },
+  "deberta_s0": {
+   "primary": "fails bar",
+   "calibration": "fails bar"
+  },
+  "deberta_s1": {
+   "primary": "fails bar",
+   "calibration": "fails bar"
+  },
+  "deberta_s2": {
+   "primary": "fails bar",
+   "calibration": "fails bar"
+  },
+  "deberta_s3": {
+   "primary": "fails bar",
+   "calibration": "fails bar"
+  },
+  "deberta_ensemble": {
+   "primary": "fails bar",
+   "calibration": "fails bar"
+  }
+ },
+ "minutes": 86.4,
+ "features_minutes": 9.6
+}
