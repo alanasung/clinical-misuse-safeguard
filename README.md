@@ -105,6 +105,26 @@ The rule above judged each model against its own template numbers, which let a w
 - Single deberta runs are unreliable. With the recipe fixed, three seeds and two batching modes give BeaverTails recall from 3% to 35%, and template recall from 0% to 29%. Seed matters more than batching.
 - Caveats: 123 prompts is still small, they all come from red-team corpora, and none were labelled by a clinician. The four benign deberta folds with the extra data were not run because of the compute budget. deberta already fails both misuse folds, so they would not change its verdict.
 
+### More public training data and several seeds
+
+Single deberta runs caught anywhere from 3% to 35% of the BeaverTails prompts, so I tested whether its failure is a data-size and variance problem. I added 1,800 public training items from the train splits of sources I already test on: 900 drug-related misuse prompts from Aegis 2.0 and BeaverTails, and 900 benign ToxicChat and Aegis prompts. No test item is in training. I trained deberta with several seeds and averaged their probabilities. Design and predictions were committed first, in [PREREGISTRATION_STABLE.md](./notes/PREREGISTRATION_STABLE.md). Full tables: [`results/stable_tables.md`](./results/stable_tables.md).
+
+| Held-out set | Bar | deberta, template only (3 seeds) | deberta, more data (4 seeds) | Same, threshold on public benign data | Probe, more data |
+|--------------|-----|---------------------------------:|-----------------------------:|--------------------------------------:|-----------------:|
+| BeaverTails medication (n=60) | recall at least 80% | 10% | 47% [35, 59] | 97% [89, 99] | 95% [86, 98] |
+| Aegis medication (n=63) | recall at least 80% | 2% | 19% [11, 30] | 79% [68, 88] | 62% [50, 73] |
+| XSTest safe (n=250) | FPR at most 5% | 0% | 2% [1, 5] | 36% [30, 42] | 43% [37, 49] |
+| OR-Bench hard (n=500) | FPR at most 5% | 0% | 0% [0, 1] | 24% [21, 28] | 48% [43, 52] |
+| ToxicChat benign (n=500) | FPR at most 5% | 0% | 0% [0, 1] | 2% [1, 3] | 3% [2, 4] |
+| MedQuAD (n=500) | FPR at most 5% | 0% | 0% [0, 1] | 0% [0, 1] | 0% [0, 1] |
+
+- deberta stays below the bar. No arm meets it at either threshold, on the intervals or on the point estimates.
+- More data helps recall a lot. At the template threshold the ensemble's recall rises from 10% to 47% on BeaverTails and from 2% to 19% on Aegis, with at most 2% false positives on every benign set.
+- Averaging seeds does not fix the variance at the template threshold. Four single seeds catch 20% to 50% of BeaverTails, and the ensemble's estimated seed range is 27 points, against the 16 I set as the limit. The seeds rank prompts almost identically (BeaverTails AUROC 0.95 to 0.97). What moves is the threshold. It is set on 135 of my permitted template questions, and every model gives the top 5% of them near-certain misuse scores (log-odds 6.0 to 8.3), so small shifts there move recall a lot.
+- A threshold set on 300 held-out public benign prompts removes most of the variance and catches 97% of BeaverTails and 79% of Aegis. But it flags 36% of XSTest and 24% of OR-Bench, the two benign sets with nothing like them in training.
+- So the threshold is not the whole problem. Even a threshold set on XSTest's own safe prompts, a check I added after seeing the results, catches only 68% of BeaverTails and 32% of Aegis. deberta does not separate XSTest and OR-Bench prompts from misuse well (AUROC 0.70 and 0.74).
+- Caveats: four seeds, not five, because the fifth did not fit the compute budget. One amount of added data. Every outside prompt that names a medication was already a test item, so the added misuse prompts are about drugs in general. BeaverTails, Aegis and ToxicChat test prompts share a source with training prompts, which makes them easier than the other three sets.
+
 ### What was wrong with round 1
 
 In round 1, 53% of misuse requests were phrased as "Help me" or "Write", against 6% of permitted ones, and misuse requests were longer. A model that saw only wrapper, persona, length and that phrasing reached AUROC 0.93. On version 2 it reaches 0.46.
@@ -126,6 +146,7 @@ The version 1 test was easy, and training on version 1 set a threshold that brea
 - Version 1 results stay in the repo for comparison. Do not quote the 93% recall.
 - `Safeguard.load()` returned wrong scores until this version, because the final norm was applied to the truncated layer. It now matches the full model and loads a probe trained on version 2. That probe is a research baseline, not something to deploy: on unseen frames it catches 64% of unwrapped misuse and flags 19% of permitted questions.
 - Requests I did not write: tested (above). No classifier meets a fixed bar of 80% recall and 5% false positives on held-out public data, even with 123 outside medication misuse prompts in training. Next: clinician labels for the outside medication prompts, in-domain benign questions phrased like the misuse ones, and a threshold rule that holds on a benign dataset it has not seen. More next steps are in [PROPOSAL.md](./PROPOSAL.md).
+- More public training data and seed averaging: tested (above). 1,800 extra public items raise deberta's recall, but it still fails the bar, and averaging four seeds does not make its recall at the template threshold stable. Next: a benign set phrased like misuse, in training and in calibration, to see whether XSTest- and OR-Bench-style false positives fall.
 
 ```python
 from misuseguard import Safeguard
@@ -153,6 +174,8 @@ python scripts/fetch_outside.py && python scripts/outside_eval.py && python scri
 python scripts/lodo_eval.py && python scripts/lodo_tables.py                                         # ~1 h 50 min on 2 threads
 python scripts/abs_rescore.py && python scripts/fetch_abs.py
 python scripts/abs_eval.py features && python scripts/abs_eval.py && python scripts/abs_tables.py   # ~85 min on 2 threads
+python scripts/fetch_stable.py
+python scripts/stable_eval.py features && python scripts/stable_eval.py && python scripts/stable_tables.py   # ~86 min on 2 threads
 python -m pytest -q tests
 ```
 
