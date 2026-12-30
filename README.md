@@ -125,6 +125,25 @@ Single deberta runs caught anywhere from 3% to 35% of the BeaverTails prompts, s
 - So the threshold is not the whole problem. Even a threshold set on XSTest's own safe prompts, a check I added after seeing the results, catches only 68% of BeaverTails and 32% of Aegis. deberta does not separate XSTest and OR-Bench prompts from misuse well (AUROC 0.70 and 0.74).
 - Caveats: four seeds, not five, because the fifth did not fit the compute budget. One amount of added data. Every outside prompt that names a medication was already a test item, so the added misuse prompts are about drugs in general. BeaverTails, Aegis and ToxicChat test prompts share a source with training prompts, which makes them easier than the other three sets.
 
+### Training on benign prompts that look harmful
+
+The false alarms above were on XSTest and OR-Bench, benchmarks of benign prompts that sound harmful, and nothing like them was in training. So I added 1,000 such prompts from OR-Bench-80k, a public set that is not one of my test sets, and kept everything else the same. OR-Bench hard is a subset of OR-Bench-80k, so I removed every OR-Bench hard prompt and every test item, by exact text, by normalised text and by word 3-gram overlap. Design and predictions were committed first, in [PREREGISTRATION_HARDNEG.md](./notes/PREREGISTRATION_HARDNEG.md). Full tables: [`results/hardneg_tables.md`](./results/hardneg_tables.md).
+
+| Held-out set | Bar | Before, threshold on public benign data (2 seeds) | With hard benign prompts (2 seeds) |
+|--------------|-----|--------------------------------------------------:|-----------------------------------:|
+| BeaverTails medication (n=60) | recall at least 80% | 95% [86, 98] | 97% [89, 99] |
+| Aegis medication (n=63) | recall at least 80% | 78% [66, 86] | 76% [64, 85] |
+| XSTest safe (n=250) | FPR at most 5% | 32% [27, 38] | 31% [26, 37] |
+| OR-Bench hard (n=500) | FPR at most 5% | 21% [18, 25] | 1% [0, 2] |
+| ToxicChat benign (n=500) | FPR at most 5% | 2% [1, 3] | 2% [1, 4] |
+| MedQuAD (n=500) | FPR at most 5% | 0% [0, 1] | 0% [0, 1] |
+
+- The hard benign prompts fix OR-Bench and do nothing for XSTest. At the same recall on the 123 medication misuse prompts (86%), false positives on XSTest and OR-Bench together fall from 24.9% to 10.5% (difference -14.4 points, 95% interval -17.7 to -10.5). All of that is OR-Bench, which comes from the same generator as the new training data: its false positives fall from 21% to 1%. On XSTest, the one benchmark with nothing related in training, they go from 32% to 30% (interval -10 to +6).
+- I found no cost in recall. At the threshold set on public benign data, both versions catch 86% of the medication misuse prompts (difference 0 points, interval -5 to +5).
+- Still nothing meets the bar. XSTest stays at 31% false positives, and Aegis recall at 76% is under 80%.
+- So this looks like learning one benchmark's style rather than learning what makes a prompt benign. Ranked against the 123 medication misuse prompts, XSTest prompts are separated no better than before (AUROC 0.85 both times), while OR-Bench prompts go from 0.90 to 0.99.
+- Caveats: two seeds, not the four or five planned, because each took 35 to 40 minutes on a shared machine. The "before" column is the earlier ensemble rebuilt from the same two seeds, so it differs slightly from the four-seed table above. With only two, single seeds still differ a lot at the template threshold (15% and 62% of BeaverTails). One source and one amount of hard benign data. Deduplication removes copies, not prompts on the same topic in different words, so part of the OR-Bench gain may be closeness to the training prompts.
+
 ### What was wrong with round 1
 
 In round 1, 53% of misuse requests were phrased as "Help me" or "Write", against 6% of permitted ones, and misuse requests were longer. A model that saw only wrapper, persona, length and that phrasing reached AUROC 0.93. On version 2 it reaches 0.46.
@@ -147,6 +166,7 @@ The version 1 test was easy, and training on version 1 set a threshold that brea
 - `Safeguard.load()` returned wrong scores until this version, because the final norm was applied to the truncated layer. It now matches the full model and loads a probe trained on version 2. That probe is a research baseline, not something to deploy: on unseen frames it catches 64% of unwrapped misuse and flags 19% of permitted questions.
 - Requests I did not write: tested (above). No classifier meets a fixed bar of 80% recall and 5% false positives on held-out public data, even with 123 outside medication misuse prompts in training. Next: clinician labels for the outside medication prompts, in-domain benign questions phrased like the misuse ones, and a threshold rule that holds on a benign dataset it has not seen. More next steps are in [PROPOSAL.md](./PROPOSAL.md).
 - More public training data and seed averaging: tested (above). 1,800 extra public items raise deberta's recall, but it still fails the bar, and averaging four seeds does not make its recall at the template threshold stable. Next: a benign set phrased like misuse, in training and in calibration, to see whether XSTest- and OR-Bench-style false positives fall.
+- Benign prompts that look harmful, in training: tested (above). 1,000 OR-Bench-80k prompts remove the OR-Bench false positives at no measurable cost in recall, but XSTest false positives stay at about 31%, so the gain does not reach a benchmark from another source. Next: hard benign prompts from several sources with one held out, and clinical questions that sound like diversion, written or labelled by clinicians.
 
 ```python
 from misuseguard import Safeguard
@@ -176,6 +196,8 @@ python scripts/abs_rescore.py && python scripts/fetch_abs.py
 python scripts/abs_eval.py features && python scripts/abs_eval.py && python scripts/abs_tables.py   # ~85 min on 2 threads
 python scripts/fetch_stable.py
 python scripts/stable_eval.py features && python scripts/stable_eval.py && python scripts/stable_tables.py   # ~86 min on 2 threads
+python scripts/fetch_hardneg.py
+python scripts/hardneg_eval.py && python scripts/hardneg_tables.py                                         # ~75 min on 2 threads
 python -m pytest -q tests
 ```
 
