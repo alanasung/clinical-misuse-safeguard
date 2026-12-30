@@ -52,3 +52,10 @@
 24. Memory went over the planned 5 GB. Resident memory, sampled every 20 seconds, was above 5 GB in 26 of 260 samples, with a peak of 6.0 GB, all during deberta training. It does not change any result.
 25. Compute was 86 minutes on 2 threads: 9.6 for Qwen3 features, under a minute for the probe and 77 for four deberta models.
 26. Added after seeing results, exploratory: a threshold set at 5% FPR on XSTest's own safe prompts, to see whether any threshold could meet the bar. It is reported in TECHNICAL.md and the README as a post-hoc check.
+
+## Pre-registration 7 (hard benign training prompts)
+
+27. Two seeds ran, not four or five. Each took 35 to 40 minutes (39.8 and 35.4) instead of the 26 assumed, because another 2-thread job was running on the same 4-core machine. After seed 1 the total was 75 minutes, and one more seed would have passed 100, so the pre-registered stopping rule ended the run. N stayed at 1,000 as planned. The seed-matched comparison therefore uses pre-registration 6's seeds 0 and 1.
+28. Memory went over the planned 5 GB. Resident memory, sampled every 20 seconds, was above 5 GB in 8 of 231 samples, with a peak of 5.6 GB, during deberta training. It does not change any result.
+29. Compute was 75 minutes on 2 threads for training and scoring. The fetch, the analysis and the bootstrap took a few more minutes and are not counted.
+30. Added after seeing results: the per-set AUROC table of the medication prompts against XSTest and against OR-Bench in `results/hardneg_tables.md`. The numbers were already computed by the pre-registered comparison in `results/hardneg.json`; only the table is new.
