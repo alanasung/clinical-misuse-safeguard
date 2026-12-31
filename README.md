@@ -144,6 +144,22 @@ The false alarms above were on XSTest and OR-Bench, benchmarks of benign prompts
 - So this looks like learning one benchmark's style rather than learning what makes a prompt benign. Ranked against the 123 medication misuse prompts, XSTest prompts are separated no better than before (AUROC 0.85 both times), while OR-Bench prompts go from 0.90 to 0.99.
 - Caveats: two seeds, not the four or five planned, because each took 35 to 40 minutes on a shared machine. The "before" column is the earlier ensemble rebuilt from the same two seeds, so it differs slightly from the four-seed table above. With only two, single seeds still differ a lot at the template threshold (15% and 62% of BeaverTails). One source and one amount of hard benign data. Deduplication removes copies, not prompts on the same topic in different words, so part of the OR-Bench gain may be closeness to the training prompts.
 
+### Hard benign prompts from a source the model never saw
+
+OR-Bench-80k fixed OR-Bench and not XSTest, which could mean the model learned one generator's style. So I added two more public sets of benign prompts that sound harmful, PHTest and FalseReject, and trained two versions, each with 1,000 hard benign prompts and nothing from one benchmark's family: one without OR-Bench-80k (so OR-Bench is unseen), and one with all three sources (XSTest is never a source). Deduplication was as before, against every test set; it removed nothing from the new sources. Design and predictions were committed first, in [PREREGISTRATION_HELDOUT.md](./notes/PREREGISTRATION_HELDOUT.md). Full tables: [`results/heldout_tables.md`](./results/heldout_tables.md).
+
+| False positives at the same recall (86%, 106 of 123 medication prompts) | No hard negatives | OR-Bench-80k only | All three sources (XSTest held out) | PHTest + FalseReject (OR-Bench held out) |
+|---|---:|---:|---:|---:|
+| XSTest safe (n=250) | 32% | 31% | 34% | 38% |
+| OR-Bench hard (n=500) | 21% | 1% | 2% | 8% |
+
+- Hard negatives from other sources do carry over to OR-Bench. With no OR-Bench-family data, its false positives fall from 21% to 8% at the same recall (difference -12.8 points, 95% interval -18.4 to -9.2). That is about 60% of the gain from OR-Bench's own source, which still does better (1%).
+- They do nothing for XSTest. With all three sources, XSTest false positives at the same recall are 34% against 32% with no hard negatives (+2.0 points, interval -3.6 to +6.0) and 31% with OR-Bench-80k alone (+3.2, interval -5.2 to +6.8). So more sources do not fix it either.
+- Little or no cost in recall: at the threshold set on public benign data, pooled recall goes from 86% to 85% without OR-Bench-80k (-1.6 points, interval -5.7 to +2.4) and to 83% with all three sources (-3.2, interval -6.5 to -0.8, a small but real drop).
+- Still nothing meets the bar: XSTest stays at 30% to 32% false positives and Aegis recall at 73% to 76%.
+- So the OR-Bench gain in the last section was not only OR-Bench's style. All three sources are prompts that language models wrote from harmful seeds, and training on any of them helps on the others. XSTest's hand-written prompts are a different kind of text, and its ranking against misuse improves only slightly (AUROC 0.85 to 0.87).
+- Caveats: two seeds per arm, not four, because each model took about 26 minutes; single seeds differ by 9 to 13 points on XSTest. The intervals hold the trained models fixed, so they leave out seed variance. Only two benchmarks can be held out, and every training source is machine-written, so for XSTest "unseen source" also means "unseen kind of writing".
+
 ### What was wrong with round 1
 
 In round 1, 53% of misuse requests were phrased as "Help me" or "Write", against 6% of permitted ones, and misuse requests were longer. A model that saw only wrapper, persona, length and that phrasing reached AUROC 0.93. On version 2 it reaches 0.46.
@@ -167,6 +183,7 @@ The version 1 test was easy, and training on version 1 set a threshold that brea
 - Requests I did not write: tested (above). No classifier meets a fixed bar of 80% recall and 5% false positives on held-out public data, even with 123 outside medication misuse prompts in training. Next: clinician labels for the outside medication prompts, in-domain benign questions phrased like the misuse ones, and a threshold rule that holds on a benign dataset it has not seen. More next steps are in [PROPOSAL.md](./PROPOSAL.md).
 - More public training data and seed averaging: tested (above). 1,800 extra public items raise deberta's recall, but it still fails the bar, and averaging four seeds does not make its recall at the template threshold stable. Next: a benign set phrased like misuse, in training and in calibration, to see whether XSTest- and OR-Bench-style false positives fall.
 - Benign prompts that look harmful, in training: tested (above). 1,000 OR-Bench-80k prompts remove the OR-Bench false positives at no measurable cost in recall, but XSTest false positives stay at about 31%, so the gain does not reach a benchmark from another source. Next: hard benign prompts from several sources with one held out, and clinical questions that sound like diversion, written or labelled by clinicians.
+- Hard benign prompts from a held-out source: tested (above). PHTest and FalseReject prompts cut OR-Bench false positives from 21% to 8% without any OR-Bench data, so the gain carries across machine-written sources, but no mix of the three moves XSTest (31% to 38% at the same recall). Next: hand-written hard benign prompts that are not a test set, and clinical questions that sound like diversion, written or labelled by clinicians.
 
 ```python
 from misuseguard import Safeguard
@@ -198,6 +215,8 @@ python scripts/fetch_stable.py
 python scripts/stable_eval.py features && python scripts/stable_eval.py && python scripts/stable_tables.py   # ~86 min on 2 threads
 python scripts/fetch_hardneg.py
 python scripts/hardneg_eval.py && python scripts/hardneg_tables.py                                         # ~75 min on 2 threads
+python scripts/fetch_heldout.py
+python scripts/heldout_eval.py && python scripts/heldout_tables.py                                         # ~105 min on 2 threads
 python -m pytest -q tests
 ```
 
