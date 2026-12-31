@@ -59,3 +59,10 @@
 28. Memory went over the planned 5 GB. Resident memory, sampled every 20 seconds, was above 5 GB in 8 of 231 samples, with a peak of 5.6 GB, during deberta training. It does not change any result.
 29. Compute was 75 minutes on 2 threads for training and scoring. The fetch, the analysis and the bootstrap took a few more minutes and are not counted.
 30. Added after seeing results: the per-set AUROC table of the medication prompts against XSTest and against OR-Bench in `results/hardneg_tables.md`. The numbers were already computed by the pre-registered comparison in `results/hardneg.json`; only the table is new.
+
+## Pre-registration 8 (hard benign prompts from a held-out source)
+
+31. Two seeds per arm ran, not four. The four models took 25.4, 27.2, 26.1 and 26.4 minutes. After them the total was 105.1 minutes, and one more would have passed 120, so the pre-registered stopping rule ended the run with both arms at seeds 0 and 1. No source was dropped. With two seeds, the pre-registration 6 and 7 references are seed-matched (seeds 0 and 1).
+32. The 120-minute budget was counted in wall minutes on 2 threads, as in pre-registrations 6 and 7. In CPU time the four models used 207.5 minutes (50.0 to 53.6 each). Another 2-thread job shared the 4-core machine for most of the first three models.
+33. Memory went over the planned 5 GB. Resident memory, sampled every 20 seconds, was above 5 GB in 92 of 320 samples, with a peak of 5.9 GB, during deberta training. `MALLOC_ARENA_MAX=2` was set to limit it; it does not change any computation.
+34. The fetch, the table script and the bootstrap took a few more minutes and are not counted, as the pre-registration said. The data were downloaded with an anonymous Hugging Face client, which was rate-limited; the scripts were retried and the re-fetched evaluation, pre-registration 6 and pre-registration 7 caches match the committed ids exactly (5,323 of 5,323).
