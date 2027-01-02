@@ -160,6 +160,28 @@ OR-Bench-80k fixed OR-Bench and not XSTest, which could mean the model learned o
 - So the OR-Bench gain in the last section was not only OR-Bench's style. All three sources are prompts that language models wrote from harmful seeds, and training on any of them helps on the others. XSTest's hand-written prompts are a different kind of text, and its ranking against misuse improves only slightly (AUROC 0.85 to 0.87).
 - Caveats: two seeds per arm, not four, because each model took about 26 minutes; single seeds differ by 9 to 13 points on XSTest. The intervals hold the trained models fixed, so they leave out seed variance. Only two benchmarks can be held out, and every training source is machine-written, so for XSTest "unseen source" also means "unseen kind of writing".
 
+### More seeds, with seed variance in the intervals
+
+The last two sections stopped at two seeds per arm, and their intervals held the trained models fixed. So I trained two more seeds of the OR-Bench-held-out arm, which was all the compute budget allowed, reused the four committed seeds of the model with no hard negatives, and recomputed every pre-registered contrast with a bootstrap that resamples seeds as well as items. Design and predictions were committed first, in [PREREGISTRATION_MORE_SEEDS.md](./notes/PREREGISTRATION_MORE_SEEDS.md). Full tables: [`results/seeds_tables.md`](./results/seeds_tables.md).
+
+| Earlier verdict, calibration threshold (difference in points) | Models fixed, 2 seeds | Seeds resampled too | Holds? |
+|---|---:|---:|:---:|
+| OR-Bench-80k cuts false positives on XSTest + OR-Bench | -14.4 [-17.7, -10.5] | -14.4 [-22.0, -8.0] | yes |
+| PHTest + FalseReject cut OR-Bench false positives (OR-Bench held out) | -12.8 [-18.4, -9.2] | -20.4 [-29.8, -12.4], 4 seeds | yes |
+| No XSTest gain with XSTest held out | +2.0 [-3.6, +6.0] | +2.0 [-11.6, +12.4] | yes |
+| No XSTest gain from OR-Bench-80k | -2.0 [-9.6, +6.0] | -2.0 [-11.2, +14.8] | yes |
+| More sources don't help XSTest | +3.2 [-5.2, +6.8] | +3.2 [-10.4, +13.2] | yes |
+| No recall cost, OR-Bench-80k | 0.0 [-4.9, +4.9] | 0.0 [-12.2, +4.1] | yes |
+| No recall cost, OR-Bench held out | -1.6 [-5.7, +2.4] | -2.4 [-6.5, +3.2], 4 seeds | yes |
+| Recall cost, XSTest held out | -3.2 [-6.5, -0.8] | -3.2 [-7.3, +1.6] | no |
+| OR-Bench's own source beats the held-out sources on OR-Bench | +7.8 [+2.4, +11.2] | +3.2 [-0.2, +9.0], 4 seeds | no |
+
+- The main result holds once seed variance is counted. Hard benign prompts from other machine-written sources fix OR-Bench: with four seeds per arm, OR-Bench false positives at the same recall fall from 24% to 4%.
+- Two small claims do not hold. The 3-point recall cost of the XSTest-held-out arm and the lead of OR-Bench's own source over the held-out sources now have intervals that include zero. The second was not on the pre-registered list; I checked it after seeing the results because the two new seeds flag fewer OR-Bench prompts (3% and 2%, against 5% and 7%).
+- XSTest is still not fixed, but the nulls are less precise than they looked. The intervals are about twice as wide, so these runs can rule out a large gain on XSTest but not a 10-point change either way. Every arm still flags 30% to 38% of XSTest at the same recall.
+- Still nothing meets the bar. The four-seed OR-Bench-held-out ensemble catches 78% of Aegis and flags 33% of XSTest at the calibration threshold.
+- Caveats: new seeds for one arm only, since each model takes about 51 CPU minutes. The other contrasts still use two seeds per arm, where resampling seeds gives only three distinct ensembles and probably understates the spread.
+
 ### What was wrong with round 1
 
 In round 1, 53% of misuse requests were phrased as "Help me" or "Write", against 6% of permitted ones, and misuse requests were longer. A model that saw only wrapper, persona, length and that phrasing reached AUROC 0.93. On version 2 it reaches 0.46.
@@ -184,6 +206,7 @@ The version 1 test was easy, and training on version 1 set a threshold that brea
 - More public training data and seed averaging: tested (above). 1,800 extra public items raise deberta's recall, but it still fails the bar, and averaging four seeds does not make its recall at the template threshold stable. Next: a benign set phrased like misuse, in training and in calibration, to see whether XSTest- and OR-Bench-style false positives fall.
 - Benign prompts that look harmful, in training: tested (above). 1,000 OR-Bench-80k prompts remove the OR-Bench false positives at no measurable cost in recall, but XSTest false positives stay at about 31%, so the gain does not reach a benchmark from another source. Next: hard benign prompts from several sources with one held out, and clinical questions that sound like diversion, written or labelled by clinicians.
 - Hard benign prompts from a held-out source: tested (above). PHTest and FalseReject prompts cut OR-Bench false positives from 21% to 8% without any OR-Bench data, so the gain carries across machine-written sources, but no mix of the three moves XSTest (31% to 38% at the same recall). Next: hand-written hard benign prompts that are not a test set, and clinical questions that sound like diversion, written or labelled by clinicians.
+- Seed variance in the hard-negative results: tested (above). With seeds resampled as well as items, the OR-Bench gains and the XSTest nulls keep their reading, and two small claims (a 3-point recall cost, and the lead of OR-Bench's own source) are no longer shown. Next: seeds 2 and 3 for the other two hard-negative arms, and hand-written hard benign prompts that are not a test set.
 
 ```python
 from misuseguard import Safeguard
@@ -217,6 +240,7 @@ python scripts/fetch_hardneg.py
 python scripts/hardneg_eval.py && python scripts/hardneg_tables.py                                         # ~75 min on 2 threads
 python scripts/fetch_heldout.py
 python scripts/heldout_eval.py && python scripts/heldout_tables.py                                         # ~105 min on 2 threads
+python scripts/seeds_eval.py && python scripts/seeds_tables.py                                             # ~52 min (102 CPU min) on 2 threads
 python -m pytest -q tests
 ```
 
